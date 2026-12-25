@@ -1,0 +1,984 @@
+{
+  "n1_a0_b0": {
+    "trades": 1,
+    "fees": [
+      0,
+      0
+    ],
+    "nodes": {
+      "start": {
+        "p_A_random": 0.5,
+        "future_ev": {
+          "A": 0,
+          "B": 0,
+          "buy": 0.48
+        },
+        "points_forgone": {
+          "A": 0.48,
+          "B": 0.48,
+          "buy": 0
+        },
+        "optimal_actions": [
+          "buy"
+        ]
+      },
+      "W": {
+        "p_A_random": 0.625,
+        "future_ev": {
+          "A": 0.5,
+          "B": -0.5,
+          "buy": 0.5
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 1,
+          "buy": 0
+        },
+        "optimal_actions": [
+          "A",
+          "buy"
+        ]
+      },
+      "WW": {
+        "p_A_random": 0.7352941176471,
+        "future_ev": {
+          "A": 0.9411764705882,
+          "B": -0.9411764705882
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 1.8823529411764
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "WL": {
+        "p_A_random": 0.5434782608696,
+        "future_ev": {
+          "A": 0.1739130434783,
+          "B": -0.1739130434783
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 0.3478260869566
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "L": {
+        "p_A_random": 0.4166666666667,
+        "future_ev": {
+          "A": -0.3333333333333,
+          "B": 0.3333333333333,
+          "buy": 0.4666666666667
+        },
+        "points_forgone": {
+          "A": 0.8,
+          "B": 0.1333333333334,
+          "buy": 0
+        },
+        "optimal_actions": [
+          "buy"
+        ]
+      },
+      "LW": {
+        "p_A_random": 0.5434782608696,
+        "future_ev": {
+          "A": 0.1739130434783,
+          "B": -0.1739130434783
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 0.3478260869566
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "LL": {
+        "p_A_random": 0.3378378378378,
+        "future_ev": {
+          "A": -0.6486486486486,
+          "B": 0.6486486486486
+        },
+        "points_forgone": {
+          "A": 1.2972972972972,
+          "B": 0
+        },
+        "optimal_actions": [
+          "B"
+        ]
+      }
+    },
+    "policies": {
+      "free": {
+        "accuracy": 0.5,
+        "mean_fee": 0,
+        "mean_net": 0,
+        "p_negative": 0.6
+      },
+      "one": {
+        "accuracy": 0.6,
+        "mean_fee": 0,
+        "mean_net": 0.4,
+        "p_negative": 0.58
+      },
+      "all": {
+        "accuracy": 0.62,
+        "mean_fee": 0,
+        "mean_net": 0.48,
+        "p_negative": 0.576
+      },
+      "optimal": {
+        "accuracy": 0.62,
+        "mean_fee": 0,
+        "mean_net": 0.48,
+        "p_negative": 0.576
+      }
+    }
+  },
+  "n5_a3_b1": {
+    "trades": 5,
+    "fees": [
+      3,
+      1
+    ],
+    "nodes": {
+      "start": {
+        "p_A_random": 0.5,
+        "future_ev": {
+          "A": 0,
+          "B": 0,
+          "buy": -1
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 0,
+          "buy": 1
+        },
+        "optimal_actions": [
+          "A",
+          "B"
+        ]
+      },
+      "W": {
+        "p_A_random": 0.625,
+        "future_ev": {
+          "A": 2.5,
+          "B": -2.5,
+          "buy": 1.5
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 5,
+          "buy": 1
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "WW": {
+        "p_A_random": 0.7352941176471,
+        "future_ev": {
+          "A": 4.7058823529412,
+          "B": -4.7058823529412
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 9.4117647058824
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "WL": {
+        "p_A_random": 0.5434782608696,
+        "future_ev": {
+          "A": 0.8695652173913,
+          "B": -0.8695652173913
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 1.7391304347826
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "L": {
+        "p_A_random": 0.4166666666667,
+        "future_ev": {
+          "A": -1.6666666666667,
+          "B": 1.6666666666667,
+          "buy": 1.3333333333333
+        },
+        "points_forgone": {
+          "A": 3.3333333333334,
+          "B": 0,
+          "buy": 0.3333333333334
+        },
+        "optimal_actions": [
+          "B"
+        ]
+      },
+      "LW": {
+        "p_A_random": 0.5434782608696,
+        "future_ev": {
+          "A": 0.8695652173913,
+          "B": -0.8695652173913
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 1.7391304347826
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "LL": {
+        "p_A_random": 0.3378378378378,
+        "future_ev": {
+          "A": -3.2432432432432,
+          "B": 3.2432432432432
+        },
+        "points_forgone": {
+          "A": 6.4864864864864,
+          "B": 0
+        },
+        "optimal_actions": [
+          "B"
+        ]
+      }
+    },
+    "policies": {
+      "free": {
+        "accuracy": 0.5,
+        "mean_fee": 0,
+        "mean_net": 0,
+        "p_negative": 0.35786
+      },
+      "one": {
+        "accuracy": 0.6,
+        "mean_fee": 3,
+        "mean_net": -1,
+        "p_negative": 0.634768
+      },
+      "all": {
+        "accuracy": 0.62,
+        "mean_fee": 4,
+        "mean_net": -1.6,
+        "p_negative": 0.6280296
+      },
+      "optimal": {
+        "accuracy": 0.5,
+        "mean_fee": 0,
+        "mean_net": 0,
+        "p_negative": 0.35786
+      }
+    }
+  },
+  "n10_a4_b1": {
+    "trades": 10,
+    "fees": [
+      4,
+      1
+    ],
+    "nodes": {
+      "start": {
+        "p_A_random": 0.5,
+        "future_ev": {
+          "A": 0,
+          "B": 0,
+          "buy": 0.2
+        },
+        "points_forgone": {
+          "A": 0.2,
+          "B": 0.2,
+          "buy": 0
+        },
+        "optimal_actions": [
+          "buy"
+        ]
+      },
+      "W": {
+        "p_A_random": 0.625,
+        "future_ev": {
+          "A": 5,
+          "B": -5,
+          "buy": 4
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 10,
+          "buy": 1
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "WW": {
+        "p_A_random": 0.7352941176471,
+        "future_ev": {
+          "A": 9.4117647058824,
+          "B": -9.4117647058824
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 18.8235294117648
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "WL": {
+        "p_A_random": 0.5434782608696,
+        "future_ev": {
+          "A": 1.7391304347826,
+          "B": -1.7391304347826
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 3.4782608695652
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "L": {
+        "p_A_random": 0.4166666666667,
+        "future_ev": {
+          "A": -3.3333333333333,
+          "B": 3.3333333333333,
+          "buy": 3.6666666666667
+        },
+        "points_forgone": {
+          "A": 7,
+          "B": 0.3333333333334,
+          "buy": 0
+        },
+        "optimal_actions": [
+          "buy"
+        ]
+      },
+      "LW": {
+        "p_A_random": 0.5434782608696,
+        "future_ev": {
+          "A": 1.7391304347826,
+          "B": -1.7391304347826
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 3.4782608695652
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "LL": {
+        "p_A_random": 0.3378378378378,
+        "future_ev": {
+          "A": -6.4864864864865,
+          "B": 6.4864864864865
+        },
+        "points_forgone": {
+          "A": 12.972972972973,
+          "B": 0
+        },
+        "optimal_actions": [
+          "B"
+        ]
+      }
+    },
+    "policies": {
+      "free": {
+        "accuracy": 0.5,
+        "mean_fee": 0,
+        "mean_net": 0,
+        "p_negative": 0.4107428592
+      },
+      "one": {
+        "accuracy": 0.6,
+        "mean_fee": 4,
+        "mean_net": 0,
+        "p_negative": 0.56606454196
+      },
+      "all": {
+        "accuracy": 0.62,
+        "mean_fee": 5,
+        "mean_net": -0.2,
+        "p_negative": 0.556608971112
+      },
+      "optimal": {
+        "accuracy": 0.62,
+        "mean_fee": 4.6,
+        "mean_net": 0.2,
+        "p_negative": 0.556608971112
+      }
+    }
+  },
+  "n10_a4_b2": {
+    "trades": 10,
+    "fees": [
+      4,
+      2
+    ],
+    "nodes": {
+      "start": {
+        "p_A_random": 0.5,
+        "future_ev": {
+          "A": 0,
+          "B": 0,
+          "buy": 0
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 0,
+          "buy": 0
+        },
+        "optimal_actions": [
+          "A",
+          "B",
+          "buy"
+        ]
+      },
+      "W": {
+        "p_A_random": 0.625,
+        "future_ev": {
+          "A": 5,
+          "B": -5,
+          "buy": 3
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 10,
+          "buy": 2
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "WW": {
+        "p_A_random": 0.7352941176471,
+        "future_ev": {
+          "A": 9.4117647058824,
+          "B": -9.4117647058824
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 18.8235294117648
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "WL": {
+        "p_A_random": 0.5434782608696,
+        "future_ev": {
+          "A": 1.7391304347826,
+          "B": -1.7391304347826
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 3.4782608695652
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "L": {
+        "p_A_random": 0.4166666666667,
+        "future_ev": {
+          "A": -3.3333333333333,
+          "B": 3.3333333333333,
+          "buy": 2.6666666666667
+        },
+        "points_forgone": {
+          "A": 6.6666666666666,
+          "B": 0,
+          "buy": 0.6666666666666
+        },
+        "optimal_actions": [
+          "B"
+        ]
+      },
+      "LW": {
+        "p_A_random": 0.5434782608696,
+        "future_ev": {
+          "A": 1.7391304347826,
+          "B": -1.7391304347826
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 3.4782608695652
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "LL": {
+        "p_A_random": 0.3378378378378,
+        "future_ev": {
+          "A": -6.4864864864865,
+          "B": 6.4864864864865
+        },
+        "points_forgone": {
+          "A": 12.972972972973,
+          "B": 0
+        },
+        "optimal_actions": [
+          "B"
+        ]
+      }
+    },
+    "policies": {
+      "free": {
+        "accuracy": 0.5,
+        "mean_fee": 0,
+        "mean_net": 0,
+        "p_negative": 0.4107428592
+      },
+      "one": {
+        "accuracy": 0.6,
+        "mean_fee": 4,
+        "mean_net": 0,
+        "p_negative": 0.56606454196
+      },
+      "all": {
+        "accuracy": 0.62,
+        "mean_fee": 6,
+        "mean_net": -1.2,
+        "p_negative": 0.556608971112
+      },
+      "optimal": {
+        "accuracy": 0.5,
+        "mean_fee": 0,
+        "mean_net": 0,
+        "p_negative": 0.4107428592
+      }
+    }
+  },
+  "n12_a5_b1": {
+    "trades": 12,
+    "fees": [
+      5,
+      1
+    ],
+    "nodes": {
+      "start": {
+        "p_A_random": 0.5,
+        "future_ev": {
+          "A": 0,
+          "B": 0,
+          "buy": 0.16
+        },
+        "points_forgone": {
+          "A": 0.16,
+          "B": 0.16,
+          "buy": 0
+        },
+        "optimal_actions": [
+          "buy"
+        ]
+      },
+      "W": {
+        "p_A_random": 0.625,
+        "future_ev": {
+          "A": 6,
+          "B": -6,
+          "buy": 5
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 12,
+          "buy": 1
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "WW": {
+        "p_A_random": 0.7352941176471,
+        "future_ev": {
+          "A": 11.2941176470588,
+          "B": -11.2941176470588
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 22.5882352941176
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "WL": {
+        "p_A_random": 0.5434782608696,
+        "future_ev": {
+          "A": 2.0869565217391,
+          "B": -2.0869565217391
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 4.1739130434782
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "L": {
+        "p_A_random": 0.4166666666667,
+        "future_ev": {
+          "A": -4,
+          "B": 4,
+          "buy": 4.6
+        },
+        "points_forgone": {
+          "A": 8.6,
+          "B": 0.6,
+          "buy": 0
+        },
+        "optimal_actions": [
+          "buy"
+        ]
+      },
+      "LW": {
+        "p_A_random": 0.5434782608696,
+        "future_ev": {
+          "A": 2.0869565217391,
+          "B": -2.0869565217391
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 4.1739130434782
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "LL": {
+        "p_A_random": 0.3378378378378,
+        "future_ev": {
+          "A": -7.7837837837838,
+          "B": 7.7837837837838
+        },
+        "points_forgone": {
+          "A": 15.5675675675676,
+          "B": 0
+        },
+        "optimal_actions": [
+          "B"
+        ]
+      }
+    },
+    "policies": {
+      "free": {
+        "accuracy": 0.5,
+        "mean_fee": 0,
+        "mean_net": 0,
+        "p_negative": 0.45875156289
+      },
+      "one": {
+        "accuracy": 0.6,
+        "mean_fee": 5,
+        "mean_net": -0.2,
+        "p_negative": 0.5851847232052
+      },
+      "all": {
+        "accuracy": 0.62,
+        "mean_fee": 6,
+        "mean_net": -0.24,
+        "p_negative": 0.5752858386074
+      },
+      "optimal": {
+        "accuracy": 0.62,
+        "mean_fee": 5.6,
+        "mean_net": 0.16,
+        "p_negative": 0.5752858386074
+      }
+    }
+  },
+  "n15_a6_b2": {
+    "trades": 15,
+    "fees": [
+      6,
+      2
+    ],
+    "nodes": {
+      "start": {
+        "p_A_random": 0.5,
+        "future_ev": {
+          "A": 0,
+          "B": 0,
+          "buy": 0
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 0,
+          "buy": 0
+        },
+        "optimal_actions": [
+          "A",
+          "B",
+          "buy"
+        ]
+      },
+      "W": {
+        "p_A_random": 0.625,
+        "future_ev": {
+          "A": 7.5,
+          "B": -7.5,
+          "buy": 5.5
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 15,
+          "buy": 2
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "WW": {
+        "p_A_random": 0.7352941176471,
+        "future_ev": {
+          "A": 14.1176470588235,
+          "B": -14.1176470588235
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 28.235294117647
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "WL": {
+        "p_A_random": 0.5434782608696,
+        "future_ev": {
+          "A": 2.6086956521739,
+          "B": -2.6086956521739
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 5.2173913043478
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "L": {
+        "p_A_random": 0.4166666666667,
+        "future_ev": {
+          "A": -5,
+          "B": 5,
+          "buy": 5
+        },
+        "points_forgone": {
+          "A": 10,
+          "B": 0,
+          "buy": 0
+        },
+        "optimal_actions": [
+          "B",
+          "buy"
+        ]
+      },
+      "LW": {
+        "p_A_random": 0.5434782608696,
+        "future_ev": {
+          "A": 2.6086956521739,
+          "B": -2.6086956521739
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 5.2173913043478
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "LL": {
+        "p_A_random": 0.3378378378378,
+        "future_ev": {
+          "A": -9.7297297297297,
+          "B": 9.7297297297297
+        },
+        "points_forgone": {
+          "A": 19.4594594594594,
+          "B": 0
+        },
+        "optimal_actions": [
+          "B"
+        ]
+      }
+    },
+    "policies": {
+      "free": {
+        "accuracy": 0.5,
+        "mean_fee": 0,
+        "mean_net": 0,
+        "p_negative": 0.4362501732272
+      },
+      "one": {
+        "accuracy": 0.6,
+        "mean_fee": 6,
+        "mean_net": 0,
+        "p_negative": 0.5297146015061
+      },
+      "all": {
+        "accuracy": 0.62,
+        "mean_fee": 8,
+        "mean_net": -0.8,
+        "p_negative": 0.5184098406691
+      },
+      "optimal": {
+        "accuracy": 0.5,
+        "mean_fee": 0,
+        "mean_net": 0,
+        "p_negative": 0.4362501732272
+      }
+    }
+  },
+  "n25_a10_b4": {
+    "trades": 25,
+    "fees": [
+      10,
+      4
+    ],
+    "nodes": {
+      "start": {
+        "p_A_random": 0.5,
+        "future_ev": {
+          "A": 0,
+          "B": 0,
+          "buy": 0
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 0,
+          "buy": 0
+        },
+        "optimal_actions": [
+          "A",
+          "B",
+          "buy"
+        ]
+      },
+      "W": {
+        "p_A_random": 0.625,
+        "future_ev": {
+          "A": 12.5,
+          "B": -12.5,
+          "buy": 8.5
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 25,
+          "buy": 4
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "WW": {
+        "p_A_random": 0.7352941176471,
+        "future_ev": {
+          "A": 23.5294117647059,
+          "B": -23.5294117647059
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 47.0588235294118
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "WL": {
+        "p_A_random": 0.5434782608696,
+        "future_ev": {
+          "A": 4.3478260869565,
+          "B": -4.3478260869565
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 8.695652173913
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "L": {
+        "p_A_random": 0.4166666666667,
+        "future_ev": {
+          "A": -8.3333333333333,
+          "B": 8.3333333333333,
+          "buy": 7.6666666666667
+        },
+        "points_forgone": {
+          "A": 16.6666666666666,
+          "B": 0,
+          "buy": 0.6666666666666
+        },
+        "optimal_actions": [
+          "B"
+        ]
+      },
+      "LW": {
+        "p_A_random": 0.5434782608696,
+        "future_ev": {
+          "A": 4.3478260869565,
+          "B": -4.3478260869565
+        },
+        "points_forgone": {
+          "A": 0,
+          "B": 8.695652173913
+        },
+        "optimal_actions": [
+          "A"
+        ]
+      },
+      "LL": {
+        "p_A_random": 0.3378378378378,
+        "future_ev": {
+          "A": -16.2162162162162,
+          "B": 16.2162162162162
+        },
+        "points_forgone": {
+          "A": 32.4324324324324,
+          "B": 0
+        },
+        "optimal_actions": [
+          "B"
+        ]
+      }
+    },
+    "policies": {
+      "free": {
+        "accuracy": 0.5,
+        "mean_fee": 0,
+        "mean_net": 0,
+        "p_negative": 0.4626627241217
+      },
+      "one": {
+        "accuracy": 0.6,
+        "mean_fee": 10,
+        "mean_net": 0,
+        "p_negative": 0.4881868621971
+      },
+      "all": {
+        "accuracy": 0.62,
+        "mean_fee": 14,
+        "mean_net": -2,
+        "p_negative": 0.4743864246411
+      },
+      "optimal": {
+        "accuracy": 0.5,
+        "mean_fee": 0,
+        "mean_net": 0,
+        "p_negative": 0.4626627241217
+      }
+    }
+  }
+}

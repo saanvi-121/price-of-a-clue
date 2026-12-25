@@ -1,0 +1,553 @@
+[
+  {
+    "level": "one_clue",
+    "seed": 0,
+    "randomMarket": "A",
+    "buys": 491,
+    "clues": [
+      {
+        "side": "buy",
+        "price": 102,
+        "value": 110,
+        "dealer": -8
+      }
+    ],
+    "pattern": "L",
+    "A": "WWWLLWLLLL",
+    "B": "WLWWLLLLLL",
+    "grossA": 0,
+    "grossB": -20
+  },
+  {
+    "level": "one_clue",
+    "seed": 1,
+    "randomMarket": "B",
+    "buys": 484,
+    "clues": [
+      {
+        "side": "sell",
+        "price": 98,
+        "value": 110,
+        "dealer": 12
+      }
+    ],
+    "pattern": "W",
+    "A": "LLLWLLLLLL",
+    "B": "LLLLLLLLWW",
+    "grossA": -60,
+    "grossB": -40
+  },
+  {
+    "level": "one_clue",
+    "seed": 241226,
+    "randomMarket": "A",
+    "buys": 509,
+    "clues": [
+      {
+        "side": "buy",
+        "price": 102,
+        "value": 90,
+        "dealer": 12
+      }
+    ],
+    "pattern": "W",
+    "A": "WLWWWLLLLW",
+    "B": "LLLLLLLWWL",
+    "grossA": 20,
+    "grossB": -40
+  },
+  {
+    "level": "one_clue",
+    "seed": 4294967295,
+    "randomMarket": "B",
+    "buys": 483,
+    "clues": [
+      {
+        "side": "sell",
+        "price": 98,
+        "value": 110,
+        "dealer": 12
+      }
+    ],
+    "pattern": "W",
+    "A": "LLLLWLLLWW",
+    "B": "LLWWWWLWWL",
+    "grossA": -20,
+    "grossB": 40
+  },
+  {
+    "level": "second_clue",
+    "seed": 0,
+    "randomMarket": "A",
+    "buys": 491,
+    "clues": [
+      {
+        "side": "buy",
+        "price": 102,
+        "value": 110,
+        "dealer": -8
+      },
+      {
+        "side": "sell",
+        "price": 98,
+        "value": 110,
+        "dealer": 12
+      }
+    ],
+    "pattern": "LW",
+    "A": "WWWLLWLLLL",
+    "B": "WLWWLLLLLL",
+    "grossA": 0,
+    "grossB": -20
+  },
+  {
+    "level": "second_clue",
+    "seed": 1,
+    "randomMarket": "B",
+    "buys": 484,
+    "clues": [
+      {
+        "side": "sell",
+        "price": 98,
+        "value": 110,
+        "dealer": 12
+      },
+      {
+        "side": "sell",
+        "price": 98,
+        "value": 90,
+        "dealer": -8
+      }
+    ],
+    "pattern": "WL",
+    "A": "LLLWLLLLLL",
+    "B": "LLLLLLLLWW",
+    "grossA": -60,
+    "grossB": -40
+  },
+  {
+    "level": "second_clue",
+    "seed": 241226,
+    "randomMarket": "A",
+    "buys": 509,
+    "clues": [
+      {
+        "side": "buy",
+        "price": 102,
+        "value": 90,
+        "dealer": 12
+      },
+      {
+        "side": "sell",
+        "price": 98,
+        "value": 90,
+        "dealer": -8
+      }
+    ],
+    "pattern": "WL",
+    "A": "WLWWWLLLLW",
+    "B": "LLLLLLLWWL",
+    "grossA": 20,
+    "grossB": -40
+  },
+  {
+    "level": "second_clue",
+    "seed": 4294967295,
+    "randomMarket": "B",
+    "buys": 483,
+    "clues": [
+      {
+        "side": "sell",
+        "price": 98,
+        "value": 110,
+        "dealer": 12
+      },
+      {
+        "side": "sell",
+        "price": 98,
+        "value": 90,
+        "dealer": -8
+      }
+    ],
+    "pattern": "WL",
+    "A": "LLLLWLLLWW",
+    "B": "LLWWWWLWWL",
+    "grossA": -20,
+    "grossB": 40
+  },
+  {
+    "level": "second_clue",
+    "seed": 4,
+    "randomMarket": "B",
+    "buys": 450,
+    "clues": [
+      {
+        "side": "buy",
+        "price": 102,
+        "value": 110,
+        "dealer": -8
+      },
+      {
+        "side": "buy",
+        "price": 102,
+        "value": 110,
+        "dealer": -8
+      }
+    ],
+    "pattern": "LL",
+    "A": "LLLLWLLWWW",
+    "B": "WWLWWLLLLW",
+    "grossA": 0,
+    "grossB": 20
+  },
+  {
+    "level": "second_clue",
+    "seed": 7,
+    "randomMarket": "A",
+    "buys": 472,
+    "clues": [
+      {
+        "side": "sell",
+        "price": 98,
+        "value": 110,
+        "dealer": 12
+      },
+      {
+        "side": "buy",
+        "price": 102,
+        "value": 90,
+        "dealer": 12
+      }
+    ],
+    "pattern": "WW",
+    "A": "LWLLLLWWWW",
+    "B": "WWLWLLLLLL",
+    "grossA": 20,
+    "grossB": -20
+  },
+  {
+    "level": "second_clue",
+    "seed": 26,
+    "randomMarket": "B",
+    "buys": 489,
+    "clues": [
+      {
+        "side": "buy",
+        "price": 102,
+        "value": 90,
+        "dealer": 12
+      },
+      {
+        "side": "sell",
+        "price": 98,
+        "value": 90,
+        "dealer": -8
+      }
+    ],
+    "pattern": "WL",
+    "A": "LWLLWWLLWL",
+    "B": "WWWLWLWLWW",
+    "grossA": 0,
+    "grossB": 60
+  },
+  {
+    "level": "short_round",
+    "seed": 0,
+    "randomMarket": "A",
+    "buys": 491,
+    "clues": [
+      {
+        "side": "buy",
+        "price": 102,
+        "value": 110,
+        "dealer": -8
+      },
+      {
+        "side": "sell",
+        "price": 98,
+        "value": 110,
+        "dealer": 12
+      }
+    ],
+    "pattern": "LW",
+    "A": "WWWLL",
+    "B": "LLLLL",
+    "grossA": 20,
+    "grossB": -40
+  },
+  {
+    "level": "short_round",
+    "seed": 1,
+    "randomMarket": "B",
+    "buys": 484,
+    "clues": [
+      {
+        "side": "sell",
+        "price": 98,
+        "value": 110,
+        "dealer": 12
+      },
+      {
+        "side": "sell",
+        "price": 98,
+        "value": 90,
+        "dealer": -8
+      }
+    ],
+    "pattern": "WL",
+    "A": "LLLWL",
+    "B": "LLWLL",
+    "grossA": -20,
+    "grossB": -20
+  },
+  {
+    "level": "short_round",
+    "seed": 241226,
+    "randomMarket": "A",
+    "buys": 509,
+    "clues": [
+      {
+        "side": "buy",
+        "price": 102,
+        "value": 90,
+        "dealer": 12
+      },
+      {
+        "side": "sell",
+        "price": 98,
+        "value": 90,
+        "dealer": -8
+      }
+    ],
+    "pattern": "WL",
+    "A": "WLWWW",
+    "B": "LLLLL",
+    "grossA": 40,
+    "grossB": -40
+  },
+  {
+    "level": "short_round",
+    "seed": 4294967295,
+    "randomMarket": "B",
+    "buys": 483,
+    "clues": [
+      {
+        "side": "sell",
+        "price": 98,
+        "value": 110,
+        "dealer": 12
+      },
+      {
+        "side": "sell",
+        "price": 98,
+        "value": 90,
+        "dealer": -8
+      }
+    ],
+    "pattern": "WL",
+    "A": "LLLLW",
+    "B": "LLLWW",
+    "grossA": -20,
+    "grossB": 0
+  },
+  {
+    "level": "short_round",
+    "seed": 4,
+    "randomMarket": "B",
+    "buys": 450,
+    "clues": [
+      {
+        "side": "buy",
+        "price": 102,
+        "value": 110,
+        "dealer": -8
+      },
+      {
+        "side": "buy",
+        "price": 102,
+        "value": 110,
+        "dealer": -8
+      }
+    ],
+    "pattern": "LL",
+    "A": "LLLLW",
+    "B": "LWWWW",
+    "grossA": -20,
+    "grossB": 40
+  },
+  {
+    "level": "short_round",
+    "seed": 7,
+    "randomMarket": "A",
+    "buys": 472,
+    "clues": [
+      {
+        "side": "sell",
+        "price": 98,
+        "value": 110,
+        "dealer": 12
+      },
+      {
+        "side": "buy",
+        "price": 102,
+        "value": 90,
+        "dealer": 12
+      }
+    ],
+    "pattern": "WW",
+    "A": "LWLLL",
+    "B": "LWLLW",
+    "grossA": -20,
+    "grossB": 0
+  },
+  {
+    "level": "unlock",
+    "seed": 0,
+    "randomMarket": "A",
+    "buys": 491,
+    "clues": [
+      {
+        "side": "buy",
+        "price": 102,
+        "value": 110,
+        "dealer": -8
+      },
+      {
+        "side": "sell",
+        "price": 98,
+        "value": 110,
+        "dealer": 12
+      }
+    ],
+    "pattern": "LW",
+    "A": "WWWLLWLLLLWW",
+    "B": "WWLLLLLLLLWW",
+    "grossA": 24,
+    "grossB": -16
+  },
+  {
+    "level": "unlock",
+    "seed": 1,
+    "randomMarket": "B",
+    "buys": 484,
+    "clues": [
+      {
+        "side": "sell",
+        "price": 98,
+        "value": 110,
+        "dealer": 12
+      },
+      {
+        "side": "sell",
+        "price": 98,
+        "value": 90,
+        "dealer": -8
+      }
+    ],
+    "pattern": "WL",
+    "A": "LLLWLLLLLLLL",
+    "B": "LLLLLLWWLLWW",
+    "grossA": -76,
+    "grossB": -16
+  },
+  {
+    "level": "unlock",
+    "seed": 241226,
+    "randomMarket": "A",
+    "buys": 509,
+    "clues": [
+      {
+        "side": "buy",
+        "price": 102,
+        "value": 90,
+        "dealer": 12
+      },
+      {
+        "side": "sell",
+        "price": 98,
+        "value": 90,
+        "dealer": -8
+      }
+    ],
+    "pattern": "WL",
+    "A": "WLWWWLLLLWLL",
+    "B": "LLLLLWWLLLWW",
+    "grossA": 4,
+    "grossB": -16
+  },
+  {
+    "level": "unlock",
+    "seed": 4294967295,
+    "randomMarket": "B",
+    "buys": 483,
+    "clues": [
+      {
+        "side": "sell",
+        "price": 98,
+        "value": 110,
+        "dealer": 12
+      },
+      {
+        "side": "sell",
+        "price": 98,
+        "value": 90,
+        "dealer": -8
+      }
+    ],
+    "pattern": "WL",
+    "A": "LLLLWLLLWWLL",
+    "B": "WWWWLWWLWLLW",
+    "grossA": -36,
+    "grossB": 64
+  },
+  {
+    "level": "unlock",
+    "seed": 4,
+    "randomMarket": "B",
+    "buys": 450,
+    "clues": [
+      {
+        "side": "buy",
+        "price": 102,
+        "value": 110,
+        "dealer": -8
+      },
+      {
+        "side": "buy",
+        "price": 102,
+        "value": 110,
+        "dealer": -8
+      }
+    ],
+    "pattern": "LL",
+    "A": "LLLLWLLWWWWL",
+    "B": "LWWLLLLWWWLL",
+    "grossA": 4,
+    "grossB": 4
+  },
+  {
+    "level": "unlock",
+    "seed": 7,
+    "randomMarket": "A",
+    "buys": 472,
+    "clues": [
+      {
+        "side": "sell",
+        "price": 98,
+        "value": 110,
+        "dealer": 12
+      },
+      {
+        "side": "buy",
+        "price": 102,
+        "value": 90,
+        "dealer": 12
+      }
+    ],
+    "pattern": "WW",
+    "A": "LWLLLLWWWWWW",
+    "B": "LWLLLLLLLLLL",
+    "grossA": 44,
+    "grossB": -76
+  }
+]

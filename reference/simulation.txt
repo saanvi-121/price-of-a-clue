@@ -1,0 +1,14 @@
+The Price of a Clue | synthetic simulation summary
+python3 reference/clue_benchmark.py --rounds 1000000 --seed 241226
+Paired one-million-round check for 10 trades and 3 then 1 fees
+Monte Carlo means with approximate 95% intervals for sampling error
+
+free                 -0.0593
+one                  +0.9335
+all                  +0.7401
+optimal              +1.1401  [+1.0690, +1.2112]
+optimal minus one    +0.2066  [+0.1516, +0.2617]
+optimal minus all    +0.4000  [+0.3990, +0.4009]
+
+The exact optimal mean is +1.2000. The sample mean is +1.1401.
+The comparisons use the same world for every policy. No real player records.
