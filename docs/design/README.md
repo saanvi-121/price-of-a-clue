@@ -10,7 +10,7 @@ Use `npm --prefix web run build` followed by `npm --prefix web run preview -- --
 
 The original cover, typography, artwork and chapter index remain in place. Play with clues and Start practice are still direct actions. Learn about the experiment moves keyboard focus to the premise without drawing a seed or recording progress. From there, read the four stages, compare a good choice with a lucky outcome, or expand the math and simulation assumptions. Future verified methodology and source links belong in the assumptions disclosure. No placeholder links are displayed.
 
-The D04 captures below show the earlier copy. Local review captures of RC2 are saved separately under `screens/rc2-*.png` and excluded from the release. The existing asset manifest and licensing remain unchanged.
+The D04 captures below show the earlier copy. Local RC2 review captures stay under `screens/rc2-*.png`. The [gallery](../gallery/README.md) includes the approved RC2 cover and selected D04 captures. See [license scope and media credits](../../LICENSE-SCOPE.md).
 
 ## Production review
 
@@ -77,12 +77,12 @@ Print outcomes and amounts with words and numbers. Brass rules are ornamental. A
 | Files | Origin and license | Status |
 |---|---|---|
 | [Seal](art/seal.svg), [corner](art/corner.svg), [grain](art/grain.svg) | Original project SVG geometry, engraved plant paths and procedural texture. No external artwork or separate license attached. | Approved and copied into web/public/art |
-| [Cards](art/cards.png), [folder](art/folder.png), [letter](art/letter.png) | Original transparent images generated for D01 with OpenAI image generation. No third-party source art or separate stock license. Retain generation provenance for release review. | Approved masters. Production uses transparent WebP exports in web/public/art at 1280, 620 and 220 px wide respectively. |
+| [Cards](art/cards.png), [folder](art/folder.png), [letter](art/letter.png) | Original transparent images generated for D01 with OpenAI image generation. No third-party source art or separate stock license. Retain generation provenance for release review. | Approved masters. Production uses WebP exports in web/public/art, including letter.webp and the larger envelope.webp for the reveal. |
 | [Leather](art/leather.webp) | Original procedurally drawn texture for D02. No third-party source or separate license. | Static production and study texture, approximately 104 KB |
 | fonts/instrument.woff2 and instrument-italic.woff2 | Instrument Serif Project Authors via Google Fonts · [SIL OFL 1.1](fonts/instrumentserif-OFL.txt) | Existing local regular and italic faces, retained |
 | fonts/dm-sans.woff2 | DM Sans Project Authors via Google Fonts · [SIL OFL 1.1](fonts/dmsans-OFL.txt) | Existing local variable face, retained |
 | fonts/space-mono.woff2 | Space Mono Project Authors via Google Fonts · [SIL OFL 1.1](fonts/spacemono-OFL.txt) | Existing local regular face, retained |
-| screens/*.png | Local captures of both project studies. Underlying artwork and font terms apply. | Review only. The former cover.png is preserved as before-cover.png. The previous original project illustration is archived as [before-market-study.svg](screens/before-market-study.svg). |
+| screens/*.png | Local captures of both project studies. Underlying artwork and font terms apply. | Historical review captures are kept locally. The D04 subdirectory contains production captures. The previous original project illustration is archived as [before-market-study.svg](screens/before-market-study.svg). |
 | runtime/game.js | Generated from the project's existing TypeScript via bridge.ts and installed Vite. | Preview only. Refresh if the source changes. |
 
 The four WOFF2 files and three OFL licenses are copied unchanged to web/public/fonts. Only the isolated study uses temporary records and a sample practice question.

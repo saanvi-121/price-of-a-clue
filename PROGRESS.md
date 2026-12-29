@@ -1,10 +1,10 @@
 # Progress
 
-T18 and D01–D04 are technically complete. The approved visual identity is frozen. T19 passed locally. The revised landing page and t19-rc2 await owner approval. T20 and T21 have not started. Physical-device, screen-reader and human playtests remain pending.
+T18 and D01–D04 are technically complete. The approved visual identity is frozen. T19 passed locally. The owner approved the revised landing page and t19-rc2. T20 is paused for publication approval. Local candidate t20-rc1 integrates the sanitized license and portfolio documentation. The existing public license commit still contains a personal email. T21 has not started. Physical-device, screen-reader and human playtests remain pending.
 
 | Task | Day | Result | Technical | Evidence or blocker | Owner check |
 |---|---|---|---|---|---|
-| T01 | 25 Dec | Checked the project folder | Passed | Four PASS lines and local baseline `67cc9d6` | Pending |
+| T01 | 25 Dec | Checked the project folder | Passed | Four PASS lines and local baseline `be9e9f9` | Pending |
 | T02 | 25 Dec | Landing page opens practice | Passed | Reference data, navigation test, lint, build, clean install and browser preview passed | Pending |
 | T03 | 25 Dec | Generated both markets once per round | Passed | 23 complete rounds matched, 29 tests passed | Pending |
 | T04 | 25 Dec | Play ten practice trades in A or B | Passed | 34 tests, reference checks, lint, build and browser replay passed | Gameplay and replay passed |
@@ -22,8 +22,8 @@ T18 and D01–D04 are technically complete. The approved visual identity is froz
 | T16 | 28 Dec | Make the game easy to operate | Passed | 749 tests, reference checks, lint, build and 87 Chrome screen checks across three widths passed | Pending |
 | T17 | 29 Dec | Prepare the first playtest | Passed | Protocol and blank private sheet ready. 749 tests and 23 browser invitations passed | Untested with people |
 | T18 | 29 Dec | Fix the biggest problem first | Passed | Reproduced and fixed unintended purchases and commitment on double tap. 751 tests and page 22 browser checks passed | Pending |
-| T19 | 29 Dec | [Clean release candidate](docs/RELEASE.md) | Passed locally | t19-rc2 · t19-rc1 and 719319f retained | Review RC2 before publication |
-| T20 | 29 Dec | Check the published game | Pending | - | Pending |
+| T19 | 29 Dec | [Clean release candidate](docs/RELEASE.md) | Passed locally | t19-rc2 · t19-rc1 and d7798f2 retained | RC2 approved |
+| T20 | 29 Dec | Check the published game | On hold | Local t20-rc1 prepared. No production URL. | Review candidate and proposed main replacement |
 | T21 | 30 Dec | Build the research sandbox | Pending | - | Pending |
 | T22 | 30 Dec | Run the small research exercise | Pending | - | Pending |
 | T23 | 31 Dec | Document and reproduce the result | Pending | - | Pending |
@@ -213,10 +213,10 @@ Record actual commands, results, local commit IDs, the next task and any open ch
 
 ### T19 · Local release candidate
 
-- D01–D04 technically complete. The frozen design and game logic remain unchanged. The original branch held only the T01 baseline. Saved reviewed application source, lockfile, fixtures, assets, license notices and supporting documents at `719319fbef4a3154a8abe07d4cf47182e7200dbc`. This is the local rollback checkpoint. The [release notes](docs/RELEASE.md) identify the candidate by local tag `t19-rc1`.
+- D01–D04 technically complete. The frozen design and game logic remain unchanged. The original branch held only the T01 baseline. Saved reviewed application source, lockfile, fixtures, assets, license notices and supporting documents at `d7798f2c9e6c800030132db8490f32180394e051`. This is the local rollback checkpoint. The [release notes](docs/RELEASE.md) identify the candidate by local tag `t19-rc1`.
 - In a clean local Git clone without dependencies or output, `python3 tools/verify.py --web` passed five groups. `npm --prefix web ci --offline --no-audit --no-fund` installed 192 cached packages. npm warned about optional fsevents install scripts. No approval granted. `npm --prefix web test` passed 761 tests in 17 files. ESLint and the TypeScript/Vite production build passed. No Python server was needed.
 - Isolated Chrome on port 4195 passed practice separation, all four levels, paid evidence, settlement, decision analysis, comparisons, replay, selectable invitation and result fallbacks, seed 0 and malformed-link recovery. Two fresh profiles matched the seed 26 history, first clue and expanded results, preserved local progress and reopened unplayed. After one purchase and A, the same 3-point fee gave −3 in A and +57 in B with 0.00 expected points forgone.
-- Reviewed tracked paths, size, lockfile origins, asset provenance and common credential patterns. No matching secrets or individual playtest records found in candidate content. Private files, environment files, dependencies, generated bundles and historical captures remain excluded. The largest intentional file is a design source image under 3.5 MB. Git author metadata contains a non-noreply email. Review it before authorizing upload.
+- Reviewed tracked paths, size, lockfile origins, asset provenance and common credential patterns. No matching secrets or individual playtest records found in candidate content. Private files, environment files, dependencies, generated bundles and historical captures remain excluded. The largest intentional file is a design source image under 3.5 MB. The original metadata issue is addressed locally in T20.
 - No remote, upload or deployment. No cloud build, online dependency audit or device validation. Human playtesting, physical-device testing and real screen-reader checks remain pending. Owner review of the exact repository, visibility, branch, candidate and hosting access is required before publication.
 
 ### Pre-T20 · Landing-page communication and t19-rc2
@@ -224,4 +224,20 @@ Record actual commands, results, local commit IDs, the next task and any open ch
 - Revised the hero, premise, four stages, audience and optional explanations while preserving the approved look. Learn about the experiment moves focus without starting a game. No new artwork, links to unpublished destinations, data collection or package changes.
 - All 763 tests passed in 18 files, including two new landing regressions. Python reference verification passed all five groups. Lint and production build passed.
 - Production Chrome checks passed at 320, 375, 768, 1024 and 1440 px for play, practice, the experiment shortcut, both disclosures, chapter selection, navigation, sound and progress access. Verified four levels, practice separation, purchases, analysis, replay and sharing fallbacks. Seed 26 after one clue and A still gives −3 versus +57 at the same 3-point fee and 0.00 expected points forgone.
-- Candidate tag `t19-rc2` follows `t19-rc1` (8e66c7d). Original rollback checkpoint 719319f retained. Owner approval, physical-device checks, real screen readers and human testing remain pending. No publication, T20 or T21.
+- Candidate tag `t19-rc2` follows `t19-rc1` (f47b2fb). Original rollback checkpoint d7798f2 retained. The owner subsequently approved the content. Physical-device checks, real screen readers and human testing remain pending.
+
+
+### T20 · Local privacy review and publication hold
+
+- Before rewriting, GitHub advertised only the unrelated license root on main. No candidate commits or tags were reachable there. Backed up the four local commits, both tags and pending documentation separately outside the repository. Verified the bundle and restored refs.
+- Replaced author and committer emails with the GitHub noreply identity for this repository. Matched all four raw commit records after accounting for email and parent IDs. Names, dates, messages, acknowledgements and every tree stayed identical. Scanned reachable objects for the former address. See [release checkpoints and the unresolved remote privacy issue](docs/RELEASE.md#privacy-and-checkpoints).
+- Local verification after the rewrite passed all 763 tests in 18 files, five Python groups, lint and production build. Seed 26 after buying once and choosing A gives −3 vs +57 at the same 3-point fee and 0.00 forgone.
+- Prepared the [README](README.md) and [gallery](docs/gallery/README.md) separately from the tagged source using RC2 and D04 production screenshots. Add a verified public URL after deployment and a genuine laboratory capture after T21. The existing simulation is cited from its saved output. The full research and documentation tasks remain pending.
+- At this stage there was no merge, push or deployment. Signed-out production checks, second device, volunteers and actual screen readers remain pending.
+
+### T20 · Integrated local candidate
+
+- Confirmed the public repository had only its expected license root, no open pull requests and no active main branch rules. Verified separate private Git bundles. Recreated the license root at `4807d551cde336d6a515e99e888ada58b67072d3` with the same file, author name, dates and message. The local recreation is unsigned.
+- Local `t20-rc1` combines the cleaned histories with the [approved scope](LICENSE-SCOPE.md), README and gallery. The web, reference and tools trees are unchanged from t19-rc2. Reviewed reachable history and candidate files for personal email, common credential patterns and participant records. No matches requiring removal.
+- Clean offline installation, 763 tests in 18 files, five Python groups, ESLint and production build passed. Optional fsevents script warning only. Seed 26 retained −3 and +57 with identical fees and 0.00 forgone.
+- Publication paused for owner review. No push or deployment. The existing public root still exposes the previous email. Public browser, device, screen-reader and volunteer checks remain pending. T21 has not started.
