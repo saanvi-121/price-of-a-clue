@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 510" fill="none">
+ <defs>
+  <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#143d37"/></pattern>
+  <pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path stroke="#123d37" stroke-width="1.6" d="M0 0V4"/></pattern>
+  <pattern id="net" width="29" height="38" patternUnits="userSpaceOnUse">
+   <path d="M0 0Q29 19 0 38Q-29 19 0 0M29 0Q58 19 29 38Q0 19 29 0M0 19Q14.5 0 29 19Q14.5 38 0 19Z" stroke="#164741" stroke-width=".85"/>
+  </pattern>
+  <g id="star"><path d="M0 -21 Q2 -2 17 0 Q2 2 0 21 Q-2 2 -17 0 Q-2 -2 0 -21Z" fill="currentColor"/></g>
+  <g id="card">
+   <rect x="7" y="11" width="236" height="340" rx="13" fill="url(#lines)"/>
+   <rect width="236" height="340" rx="13" fill="#fff9e9" stroke="#113831" stroke-width="3"/>
+   <rect x="9" y="9" width="218" height="322" rx="7" fill="currentColor" stroke="#113831" stroke-width="1.6"/>
+   <rect x="14" y="14" width="208" height="312" rx="5" fill="url(#net)" stroke="#113831"/>
+   <path d="M9 78H30Q62 78 62 46V9H16Q9 9 9 16Z M227 262H206Q174 262 174 294V331H220Q227 331 227 324Z" stroke="#113831" stroke-width="2" fill="#fff9e9"/>
+   <ellipse cx="118" cy="170" rx="83" ry="108" fill="#fff9e9" stroke="#113831" stroke-width="2.5"/>
+   <ellipse cx="118" cy="170" rx="75" ry="100" stroke="#113831" stroke-width="8" stroke-dasharray="1.1 3"/>
+   <ellipse cx="118" cy="170" rx="68" ry="93" stroke="#113831" fill="url(#dots)"/>
+  </g>
+  <g id="eye" stroke="#103c36">
+   <path d="M-69 0Q0 -73 69 0Q0 73 -69 0" fill="#fff9e9" stroke-width="4"/>
+   <circle r="30" fill="#10453e"/><circle r="23" stroke="#fff9e9" stroke-width="10" stroke-dasharray="1.2 3.3"/>
+   <circle r="17" fill="#102f2a"/><use href="#star" transform="scale(.65)" color="#fff9e9" stroke="none"/>
+   <path d="M-47 -29l-13 -15M-25 -40l-8 -21M0 -44v-25M25 -40l8 -21M47 -29l13 -15M-47 29l-13 15M-25 40l-8 21M0 44v25M25 40l8 21M47 29l13 15" stroke-width="3"/>
+  </g>
+ </defs>
+ <g stroke="#185149" opacity=".46" stroke-dasharray="3 6">
+  <circle cx="295" cy="249" r="236"/><path d="M9 250H588M295 0V500"/>
+ </g>
+ <g stroke="#185149" stroke-width="1.4"><path d="M8 250h18m-9 -9v18M569 250h18m-9 -9v18M286 485h18m-9 -9v18M286 13h18m-9 -9v18"/></g>
+ <g transform="translate(58 122) rotate(-16 118 170)">
+  <use href="#card" color="#ede2c8"/>
+  <g font-family="Georgia,serif" font-size="49" fill="#123b34"><text x="16" y="59">A</text><text x="16" y="59" transform="rotate(180 118 170)">A</text></g>
+  <use href="#eye" transform="translate(118 170) scale(.94)"/>
+ </g>
+ <g transform="translate(274 43) rotate(12 118 170)">
+  <use href="#card" color="#bad5c5"/>
+  <g font-family="Georgia,serif" font-size="49" fill="#123b34"><text x="16" y="59">B</text><text x="16" y="59" transform="rotate(180 118 170)">B</text></g>
+ </g>
+ <g transform="translate(356 245)">
+  <g transform="rotate(-41)">
+   <rect x="-14" y="93" width="28" height="75" fill="#e55532" stroke="#123b34" stroke-width="4"/>
+   <rect x="-23" y="143" width="46" height="177" rx="15" fill="#123b34"/>
+   <path d="M-12 162V302M-6 162V302" stroke="#f8f1df" stroke-width="2"/>
+   <path d="M-22 158h44M-22 164h44M-22 299h44M-22 305h44" stroke="#f8f1df" stroke-width="2"/>
+   <rect x="-24" y="134" width="48" height="16" rx="4" fill="#f8f1df" stroke="#123b34" stroke-width="3"/>
+  </g>
+  <circle r="120" fill="#103d36"/><circle cy="-5" r="117" fill="#e55532" stroke="#113831" stroke-width="3"/>
+  <circle cy="-5" r="108" stroke="#fff9e9" stroke-width="2"/>
+  <circle cy="-5" r="99" stroke="#113831" stroke-width="4" fill="#fff9e9"/>
+  <circle cy="-5" r="96" fill="url(#dots)" opacity=".5"/>
+  <use href="#eye" transform="translate(0 -5) rotate(12) scale(1.31)"/>
+  <path d="M-90 -4 A90 90 0 0 1 -35 -89" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+ </g>
+ <g color="#cf4725"><use href="#star" transform="translate(59 73) scale(1.3)"/><use href="#star" transform="translate(87 46) scale(.65)"/><use href="#star" transform="translate(544 161) scale(1.4)"/></g>
+</svg>

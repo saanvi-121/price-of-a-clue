@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Price of a Clue</title>
+<link rel="icon" href="art/seal.svg">
+<link rel="stylesheet" href="study.css">
+<script type="module" src="study.js"></script>
+</head>
+<body>
+<header>
+  <button id="contents" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false" aria-label="Chapters">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5H22M2 12H17M2 19H22"/></svg><span>Chapters</span>
+  </button>
+  <a class="brand" href="#cover" aria-label="The Price of a Clue, home"><img class="seal" src="art/seal.svg" alt="">The Price of a Clue</a>
+  <a id="recordsLink" href="#records" aria-label="Progress">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3H20V21H5Q3 21 3 19V5Q3 3 5 3ZM7 3V21M11 8H17M11 12H17"/></svg>
+    <span>Progress</span>
+  </a>
+</header>
+<dialog id="drawer" aria-labelledby="drawerTitle">
+ <div class="line"><img src="art/seal.svg" alt="" class="seal"><button class="close" aria-label="Close contents" autofocus>×</button></div>
+ <h2 id="drawerTitle">Contents</h2>
+ <nav aria-label="Chapters">
+  <a href="#cover">Title page</a>
+  <a href="#guide">Prologue: The Dealer</a>
+  <div id="chapters"></div>
+  <a href="#records">Progress records</a>
+  <a href="#method">Methodology</a>
+  <p>Research Laboratory <small>Coming later</small></p>
+ </nav>
+</dialog>
+<main id="page"></main>
+<footer><a href="#records">Progress records</a><span aria-hidden="true">✧</span><a href="#method">Methodology</a><span aria-hidden="true">✧</span><span>Research Laboratory · Coming later</span></footer>
+<dialog id="letter" aria-labelledby="envelopeTitle"></dialog>
+<template id="cover">
+ <section class="hero">
+  <div>
+   <small class="kicker">A game of imperfect information</small>
+   <h1>The Price<br><em>of a Clue</em></h1>
+   <p class="question">Two markets. One decision.<br>How much would you pay for a clue?</p>
+   <div class="actions"><a class="primary" href="#one_clue">Begin investigation <span>→</span></a><a class="text" href="#guide">Practice first</a></div>
+  </div>
+  <figure><img src="art/cards.png" alt="Two ivory cards marked A and B with a brass lens over geometric constructions."></figure>
+ </section>
+ <section aria-labelledby="indexTitle">
+ <div class="section-rule"><small id="indexTitle">Select a chapter</small></div>
+ <div id="index"></div>
+ </section>
+</template>
+<template id="guide">
+ <section class="reading"><small class="kicker">Prologue · Practice</small><h1>The Dealer</h1>
+ <p class="question">When the customer buys, you sell.</p>
+ <p>Each contract finishes at 90 or 110 points. A customer buys from you for 102. The contract finishes at 90, so you pay out 90. Did you win or lose?</p>
+ <div class="actions"><button class="secondary" data-predict="win">Win</button><button class="secondary" data-predict="loss">Loss</button></div>
+ <div id="practice" role="status"></div>
+ <p>When customers sell, you pay 98 and receive the final value. If it’s 90, you lose 8 points.</p>
+ <a class="primary" href="#one_clue">Try First Look <span>→</span></a></section>
+</template>
+<template id="method">
+ <section class="reading"><small class="kicker">Methodology</small><h1>The experiment</h1>
+ <p class="question">What can you learn from a past trade?</p>
+ <p>One market has customers who trade at random. In the other, each customer has a 40% chance of knowing the final value. A fair coin assigns the markets once per round.</p>
+ <p>A customer buy earns you 102 minus the final value. A customer sale earns you the final value minus 98. A win earns 12 points. A loss costs 8.</p>
+ <p class="formula">Net = trading profit − clue fees</p>
+ <p>Only future trades count toward trading profit. A clue reveals a past result in A. Your decision review uses only what you knew at each step. The replay compares the original trades in both markets.</p>
+ <a class="text" href="#cover">Return to title page</a></section>
+</template>
+</body></html>

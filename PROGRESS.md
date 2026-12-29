@@ -1,27 +1,27 @@
 # Progress
 
-Current task T01. This folder contains planning and reference files. The web app and deployment are pending. Update this line when work proceeds.
+T18 and D01–D04 are technically complete. The approved visual identity is frozen. T19 and T21 have not started. Physical-device, screen-reader and human playtests remain pending.
 
 | Task | Day | Result | Technical | Evidence or blocker | Owner check |
 |---|---|---|---|---|---|
-| T01 | 25 Dec | Check the project folder | Pending | - | Pending |
-| T02 | 25 Dec | Set up the playable page | Pending | - | Pending |
-| T03 | 25 Dec | Generate both markets once | Pending | - | Pending |
-| T04 | 25 Dec | Finish one short practice round | Pending | - | Pending |
-| T05 | 26 Dec | Calculate the value of a clue | Pending | - | Pending |
-| T06 | 26 Dec | Protect purchases and commitment | Pending | - | Pending |
-| T07 | 26 Dec | Build the information shop | Pending | - | Pending |
-| T08 | 26 Dec | Settle and explain the score | Pending | - | Pending |
-| T09 | 27 Dec | Grade each choice fairly | Pending | - | Pending |
-| T10 | 27 Dec | Show the two possible outcomes | Pending | - | Pending |
-| T11 | 27 Dec | Explain the turning point | Pending | - | Pending |
-| T12 | 27 Dec | Check for hidden information | Pending | - | Pending |
-| T13 | 28 Dec | Make four levels from one engine | Pending | - | Pending |
-| T14 | 28 Dec | Send the same round to a friend | Pending | - | Pending |
-| T15 | 28 Dec | Keep progress on this device | Pending | - | Pending |
-| T16 | 28 Dec | Make the game easy to operate | Pending | - | Pending |
-| T17 | 29 Dec | Prepare the first playtest | Pending | - | Pending |
-| T18 | 29 Dec | Fix the biggest problem first | Pending | - | Pending |
+| T01 | 25 Dec | Checked the project folder | Passed | Four PASS lines and local baseline `67cc9d6` | Pending |
+| T02 | 25 Dec | Landing page opens practice | Passed | Reference data, navigation test, lint, build, clean install and browser preview passed | Pending |
+| T03 | 25 Dec | Generated both markets once per round | Passed | 23 complete rounds matched, 29 tests passed | Pending |
+| T04 | 25 Dec | Play ten practice trades in A or B | Passed | 34 tests, reference checks, lint, build and browser replay passed | Gameplay and replay passed |
+| T05 | 26 Dec | Calculate the value of a clue | Passed | All 24 fixture states matched within 1e-9, 62 tests passed | Pending |
+| T06 | 26 Dec | Protected purchases and commitment | Passed | 93 tests, reference verification, lint, build and browser double-click passed | Pending |
+| T07 | 26 Dec | Connected the One More Clue shop | Passed | 98 tests, reference checks, lint, build and browser checks passed | Pending |
+| T08 | 26 Dec | Settled the chosen market and explained the score | Passed | 123 tests, reference verification, lint, build and browser checks passed | Pending |
+| T09 | 27 Dec | Graded each choice using visible evidence | Passed | 486 audits matched within 1e-9, 612 tests passed, browser checks passed | Pending |
+| T10 | 27 Dec | Compared both markets and four strategies | Passed | 636 tests, reference verification, lint, build and browser checks passed | Pending |
+| T11 | 27 Dec | Explained when the next clue can change the pick | Passed | 639 tests, reference verification, lint, build and browser checks passed | Pending |
+| T12 | 27 Dec | Check for hidden information | Passed | 65 evidence states, 664 tests, Python verification, lint, build and browser checks passed | Pending |
+| T13 | 28 Dec | Make four levels from one engine | Passed | All four starting values matched, 669 tests, Python verification, lint, build and browser checks passed | Pending |
+| T14 | 28 Dec | Send the same round to a friend | Passed | 726 tests, Python verification, lint, build and two fresh browser tabs matched | Pending deployment |
+| T15 | 28 Dec | Keep progress on this device | Passed | 743 tests, reference checks, lint, build, browser persistence and reset passed | Pending |
+| T16 | 28 Dec | Make the game easy to operate | Passed | 749 tests, reference checks, lint, build and 87 Chrome screen checks across three widths passed | Pending |
+| T17 | 29 Dec | Prepare the first playtest | Passed | Protocol and blank private sheet ready. 749 tests and 23 browser invitations passed | Untested with people |
+| T18 | 29 Dec | Fix the biggest problem first | Passed | Reproduced and fixed unintended purchases and commitment on double tap. 751 tests and page 22 browser checks passed | Pending |
 | T19 | 29 Dec | Prepare a clean release build | Pending | - | Pending |
 | T20 | 29 Dec | Check the published game | Pending | - | Pending |
 | T21 | 30 Dec | Build the research sandbox | Pending | - | Pending |
@@ -29,6 +29,184 @@ Current task T01. This folder contains planning and reference files. The web app
 | T23 | 31 Dec | Document and reproduce the result | Pending | - | Pending |
 | T24 | 1 Jan | Finish the portfolio release | Pending | - | Pending |
 
+## Design review
+
+| Stage | Result | Technical | Owner check |
+|---|---|---|---|
+| D01 | [Design system and interactive preview](docs/design/README.md) | Passed in isolation | Approved with dark-only identity and stronger grain |
+| D02 | [Production React design and screenshots](docs/design/README.md) | Passed | Manual visual and device review pending |
+| D03 | [Reveal, audio, settlement, decision analysis and parallel replay](docs/design/README.md) | Passed | Device and listening review pending |
+| D04 | [Final production design audit and captures](docs/design/README.md) | Passed · identity frozen | Manual acceptance pending |
+
+### D04 · Final design audit
+
+- Confirmed D03 with the existing working tree. Corrected two CSS defects. The landscape envelope now fits its price and Skip control together. Mobile trade and decision disclosures now follow the same visual and keyboard order. Browser regression steps and performance measurements are in the design guide.
+- Automated checks passed. `npm --prefix web test` passed all 761 tests in 17 files. `python3 tools/verify.py --web` passed all five groups including 24 decision states, 486 completed paths, 1,375 fee and trade settings and 23 seeded rounds. `npm --prefix web run lint` and `npm --prefix web run build` passed. All 22 protected source and reference files matched the earlier SHA-256 snapshot.
+- Local production preview in isolated Chrome passed 156 screen checks across 320, 375, 768, 1024 and 1440 px plus 568 × 320. All four chapters and practice worked. Checked keyboard focus, Enter, Escape, reduced motion, labels, chart alternatives, sharing, history and progress separation. 40 double taps with animation and 12 reduced-motion landscape double taps produced no extra fees or commitments. Audio playback, saved mute, reloading and simulated playback failure passed.
+- Two fresh profiles produced identical hashes of the seed 26 invitation, free history, first evidence and expanded results including the parallel trade tables. Both retained first-attempt progress and reopened the link unplayed. A scored −3, B +57 with the same three-point fee. Moving the replay slider preserved 0.00 expected points forgone.
+- Manual acceptance pending. On a physical phone review the [seed 26 challenge](http://127.0.0.1:4192/?v=1&level=second_clue&seed=26) in both orientations, listen and mute, and use a screen reader to check the evidence and replay. No uncoached human validation or deployment is claimed.
+
+### D03 · Completed technical verification
+
+- Resumed the existing implementation. A reduced-motion landscape check found that scrolling a fresh second offer into the same viewport position could suppress a deliberate purchase. Bypassed the extra modal guard for reduced motion while retaining the paid row, focus protection and reducer step checks.
+- Automated checks passed. `npm --prefix web test` passed 761 tests in 17 files, including all 754 existing tests and seven new regressions. `python3 tools/verify.py --web` passed all five groups. `npm --prefix web run lint` and `npm --prefix web run build` passed. All 22 protected engine, game, storage, challenge and reference files matched D02 SHA-256 hashes.
+- Chrome passed 96 layout checks at 320, 375, 768 and 1440 px across all four chapters, practice, drawer, evidence, settlement and replay. Verified Enter, Escape, focus, skip, faster second reveal, 40 animated double-tap checks including landscape and 12 reduced-motion landscape double taps. Seed 26 with one clue and A retained 0.00 expected points forgone and −3 net versus +57 in B with 3 points paid in both.
+- Confirmed playback of all five local assets, independent controls, mute across reload and successful settlement with rejected audio playback. No new audio was generated on resumption. See the design guide for provenance.
+- Manual check pending. On a phone, open [seed 26](http://127.0.0.1:4192/?v=1&level=second_clue&seed=26), try Sound, double-tap clue 1, skip and choose A. Compare both dossiers while moving the slider. Verify comfort, real-device touch and screen-reader output separately. Human playtesting remains pending.
+
+### D02 · Production interface
+
+- Brought the approved typography, seal, engraved corners, physical artwork and chapter navigation into the real React app. Added a static leather texture, ivory evidence paper and immediate clue receipts. Removed the theme switch in the isolated study. The working game retains its reducer, seeded worlds, progress and challenge handling.
+- Automated checks passed. `python3 tools/verify.py --web` passed all five groups. `npm --prefix web test` passed all 751 existing tests and three archive navigation tests, 754 total in 16 files. `npm --prefix web run lint` and `npm --prefix web run build` passed. SHA-256 comparisons matched all 22 files checked in the engine, game, challenge and storage modules, reference folder and test fixtures.
+- Browser checks on the [local production build](http://127.0.0.1:4192/) used isolated Chrome profiles. Corrected initial cover overflow on small screens. All 72 final layout checks passed at 320, 375, 768 and 1440 px with a light OS preference and reduced motion. Exercised four levels, separate practice scores, chapter and progress drawers, Escape, order inspection, purchases, settlement and expanded replay. All four local font faces loaded. The interface stayed dark. Visible leather grain retained at least 6.78 to 1 sampled contrast for the two secondary text colours.
+- Additional browser checks passed for 12 rapid double taps in 568 × 320 landscape, seed 0 keyboard play, ties, repeat play, malformed links, simulated share cancellation and blocked storage. Seed 26 after buying once gave −3 in A and +57 in B with identical 3-point fees and 0.00 expected points forgone for choosing A.
+- Manual review pending. Check the grain and text on a physical phone, open the [seed 26 challenge](http://127.0.0.1:4192/?v=1&level=second_clue&seed=26), double-tap clue 1 and inspect Progress before choosing A. Real assistive technology and human playtesting remain pending. No animated reveal, audio, advanced results redesign, sandbox or deployment.
+
+### D01 · Historical study checks
+
+- Automated checks passed on 29 Dec. Python verification with --web passed all five groups. Vitest passed 751 of 751 tests in 15 files. Lint and production build passed with output in a temporary folder. SHA-256 comparisons matched all 67 files checked under web and reference, excluding dependencies and Python caches.
+- Headless Chrome passed 60 layout checks at 320, 375, 768 and 1440 px. Checked local fonts, cover themes, drawer, practice, four chapters, rapid purchase taps, Enter, Escape, skip, reduced motion, review, replay slider, records and methodology. Chapter III with one clue and A gave −3 net, +57 in B and 0.00 expected points forgone.
+- Pending human checks include design approval, real-device touch and browser chrome, screen-reader experience and uncoached playtesting. The preview uses fixed seeds and temporary records. Audio is a brief only. No production integration or publication.
+
 ## Checkpoints
 
 Record actual commands, results, local commit IDs, the next task and any open checks. Keep private player records elsewhere.
+
+### T01
+
+- `pwd` confirmed the primary folder ends in `Downloads/price-of-a-clue`. It contains AGENTS.md, TASKS.md, PROGRESS.md and reference/.
+- `git status --short --branch` and `git -C .. rev-parse --show-toplevel` found no existing repository. `git init -b main` created the local repository. The baseline commit above records the 17 original files.
+- `git check-ignore -v private/check.txt .env .env.local` confirmed all three paths are ignored.
+- `node -v` returned v26.5.0, `npm -v` returned 11.17.0, `python3 --version` returned 3.14.6 and `git --version` returned 2.50.1 (Apple Git-155).
+- `python3 tools/verify.py` passed all four checks. The reference matched 24 decision states, 486 completed paths and 7 lab cases. All 1,375 settings agreed with the independent formula. All 23 seeded rounds reproduced across the four levels. Seed 26 gave A −3, B +57 with equal fees, and zero expected points missed by choosing A after the first win.
+- Owner check pending. Confirm the folder name with `pwd` and rerun `python3 tools/verify.py` to see the four PASS lines.
+
+### T02
+
+- Added the local app, configuration, lockfile and tests in web/. Node v26.5.0. Used TypeScript 6.0 to match the ESLint parser’s supported range.
+- `python3 tools/verify.py --sync` and `python3 tools/verify.py --web` each produced five PASS lines, including the four matching test fixtures.
+- `npm --prefix web test` passed one test covering Start and Back to start. `npm --prefix web run lint` and `npm --prefix web run build` passed.
+- `npm --prefix web ci --offline --no-audit` installed the locked packages in a fresh temporary directory from the npm cache.
+- `npm --prefix web run preview` served the production build on localhost:4173. Confirmed in the browser that Start opened Practice and showed the 12-point win example. Stopped the preview after the check.
+- `npm --prefix web run dev` served http://localhost:5173/ and the landing page opened in the browser.
+- Owner check pending. On this Mac, open the local URL in a phone-sized window, review the Georgia headings and system body text, and confirm Start is visible before scrolling and opens Practice.
+
+### T03
+
+- Reviewed T02 and reran navigation, lint and build successfully before adding the TypeScript generator and separate player view.
+- `python3 tools/verify.py --web` passed all five checks. `npm --prefix web test` passed 29 tests, including all 23 examples, seeds 0 and 4294967295, clue limits and repeated React renders. `npm --prefix web run lint` and `npm --prefix web run build` passed.
+- A separate `node --input-type=module - rounds` check used deep equality against reference/round-v1.mjs for every assignment, history and future trade in all 23 examples. Seed 26 in second_clue yielded 489 customer buys and 511 sells.
+- Owner check pending. Explain who buys at a value of 110 and why the seed 26 counts alone cannot identify the market.
+
+### T04
+
+- Confirmed the T03 baseline with 29 passing tests. Added a skippable dealer example, one market choice, ten generated trades and a dealer breakdown. Practice uses the ten-trade one_clue generator with reveals disabled and keeps results in memory.
+- `python3 tools/verify.py --web` produced five PASS lines. `npm --prefix web test` passed all 34 tests, including +12 on a customer buy and −8 on a customer sell at settlement 90, commitment, replay and seed changes. `npm --prefix web run lint` and `npm --prefix web run build` passed.
+- `npm --prefix web run preview` browser check passed. Seed 3135248498 gave +80 in A and +20 in B after Play again. New round changed the seed to 2170233601. Stopped the preview and verified the local app at http://localhost:5173/.
+- Owner confirmed successful manual gameplay and replay checks.
+
+### T05
+
+- Added a pure decision module for visible dealer outcomes, future trade count and clue fees. It evaluates both possible next clues, subtracts each future fee once and reports all optimal actions and expected points forgone.
+- `python3 tools/verify.py --web` returned five PASS lines. `npm --prefix web test` passed 62 tests including all 24 decision states within 1e-9 and the prior 34 tests. `npm --prefix web run lint` and `npm --prefix web run build` passed.
+- A separate `python3 -B` comparison called the TypeScript engine via `node --input-type=module -e` for seven histories at each of 1,375 two-clue settings. All 9,625 optimal action sets matched the Python reference. The maximum absolute error across beliefs, values and points forgone was 1.78e-14.
+- Owner check pending. Calculate 0.50 ÷ (0.50 + 0.30) on paper and explain why a dealer win makes A 62.5% likely to be the random market.
+
+### T06
+
+- Confirmed the 62-test T05 baseline. Added a reducer with step numbers for inspection, purchases, commitment, resolution, replay and new rounds. The public view exposes paid clues, fees and the next available price. The purchase control uses the existing practice styles on a local test page.
+- `python3 tools/verify.py --web` produced five PASS lines. `npm --prefix web test` passed all 93 tests, including both markets after zero, one and two purchases, all 23 seeded examples, stale taps, commitment locks and resets. `npm --prefix web run lint` and `npm --prefix web run build` passed.
+- Browser check at http://localhost:5173/tests/purchases.html with seed 26. A double-click charged 3 points and revealed one dealer win (+12). A separate click raised the total to 4 and revealed one dealer loss (−8). Reload restored 0 points.
+- Owner check pending. Double-tap the first purchase and check that fees stop at 3. Tap the second offer separately and check that fees reach 4.
+
+### T07
+
+- Reran the 93-test T06 baseline successfully. Connected Play with clues to the second_clue reducer and public view. Practice and the shop share the free history panel. Each purchased clue explains the customer action and dealer result. The round stops at commitment.
+- `python3 tools/verify.py --web` returned five PASS lines. `npm --prefix web test` passed all 98 tests, including seeds 0 and 26, all 1,000 directions, free choices and paid reveals. `npm --prefix web run lint` and `npm --prefix web run build` passed.
+- `npm --prefix web run preview` served the production build locally. The accessibility tree showed only purchased results, with no market identities, future trades or recommendations. Double-clicking charged 3 once, the second purchase raised fees to 4 and choosing A locked the round. Stopped the preview after checking.
+- Owner check pending. At http://localhost:5173/ expand Test a round. Compare the first customer buy and dealer result on seeds 0 and 26. Start again and choose a market immediately to verify zero fees. Seed shortcuts are local development controls.
+
+### T08
+
+- Confirmed the T07 baseline with 98 passing tests. The main round settles immediately using the chosen market’s original trades. Gross profit sums the dealer results. Net subtracts the paid fees once. Market identities and the trade breakdown appear after commitment.
+- `python3 tools/verify.py --web` returned five PASS lines. `npm --prefix web test` passed 123 tests, including both markets and all permitted purchase counts for each of the 23 seeded examples. Repeated renders preserved the score and trade order. `npm --prefix web run lint` and `npm --prefix web run build` passed.
+- `npm --prefix web run preview` showed an immediate zero-point tie on a free B choice. Stopped the preview after testing. At http://localhost:5173/ seed 26 with one clue and A showed four wins, six losses, gross 0, fee 3 and net −3. Expanded and checked all ten dealer rows.
+- Owner check pending. Select Test a round → Seed 26 → Buy clue 1 → Choose A. Expand the trades, add the dealer column and subtract the fee. Check whether the loss is clear from the breakdown.
+
+### T09
+
+- Confirmed T08 with 123 passing tests. Each purchase and commitment uses only evidence visible at that step. The results screen explains points forgone, clue surprises and trade surprise.
+- `python3 tools/verify.py --web` returned five PASS lines. `npm --prefix web test` passed 612 tests across eight files. All 486 audit records matched the Python fixtures and reconciled to net within 1e-9. Tests also covered tied actions and grading independent of later outcomes. `npm --prefix web run lint` and `npm --prefix web run build` passed.
+- `npm --prefix web run preview` showed a +20 win with 1.20 points forgone after a free B choice. Stopped the preview. At http://localhost:5173/ seed 26 with one clue and A showed +1.20 − 0.00 + 0.80 − 5.00 = −3.00. Both actions showed zero missed points.
+- Owner check pending. Select Test a round → Seed 26 → Buy clue 1 → Choose A → Review each choice. Confirm that the −3 result and zero expected points forgone make sense together.
+
+### T10
+
+- Reran the T09 baseline with 612 passing tests. Parallel replay uses the original seeded trades and the same paid fees for A and B. Each strategy buys its own evidence before choosing a market.
+- `python3 tools/verify.py --web` returned five PASS lines. `npm --prefix web test` passed 636 tests across nine files, including replay checks for all 23 reference worlds. `npm --prefix web run lint` and `npm --prefix web run build` passed.
+- `npm --prefix web run preview` verified the actual B pick in the browser. Stopped the preview. At http://localhost:5173/ seed 26 with one clue and A showed −3 for A and +57 for B. Free, One clue, All clues and Optimal returned 0, −3, −4 and −3. Reopening preserved the original −3 and zero points forgone.
+- Owner check pending. Select Test a round → Seed 26 → Buy clue 1 → Choose A → Compare both markets and strategies. Explain why the market comparison keeps the fee fixed while strategies can spend different amounts.
+
+### T11
+
+- Confirmed T10 with 636 passing tests. Review each choice now explains the evidence, best action and possible next outcomes using the decision engine. It separates gross clue value from the fee and puts arithmetic under Show the math.
+- `python3 tools/verify.py --web` produced five PASS lines. `npm --prefix web test` passed 639 tests across ten files. `npm --prefix web run lint` and `npm --prefix web run build` passed.
+- `npm --prefix web run preview` verified the loss branch in the browser. A next win switches to A (54.35%), another loss keeps B ahead (66.22%) and Show the math displays 1.33 − 1 = +0.33. Stopped preview. Started `npm --prefix web run dev` and verified seed 26 at http://localhost:5173/. After a win, even a loss leaves A ahead at 54.35%.
+- Owner check pending. Read the seed 26 and seed 0 explanations aloud to a friend and ask when buying a second clue can change the market choice.
+
+### T12
+
+- Confirmed T11 with 639 passing tests. Added 25 tests. Across 65 evidence states in 23 rounds, changing the hidden identity, an unrevealed historical outcome or future trades left the shop and grades identical for either pick. Changing a clue's reveal preserved the grade for buying it. No defect found or production change needed.
+- `python3 tools/verify.py --web` produced five PASS lines including all four fixture matches. `npm --prefix web test` passed 664 tests across 11 files including duplicate actions, fees, optimal ties and replay. `npm --prefix web run lint` and `npm --prefix web run build` passed.
+- In `npm --prefix web run preview`, double-clicking clue 1 charged 3 points once. Stopped preview. At http://localhost:5173/ refreshing and reselecting seed 26 with the same actions reproduced the displayed results and side-by-side trades. A scored −3, B scored +57 with the same fee and points forgone were 0.00.
+- Limits include inspectable client memory and no automatic restoration of a round on refresh. The paired tests cover the reference rounds, not every seed.
+- Owner check pending. On seed 26 buy once and choose A. Would changing an unseen trade change the grade? No. It can change the score.
+
+### T13
+
+- Confirmed T12 with 664 passing tests. One ordered configuration supplies trade counts, clue prices, purchase limits, titles and questions. Play with clues starts First Look. Players can select any level, advance after committing or replay the same world without a timer. The local seed shortcuts still open One More Clue.
+- `python3 tools/verify.py --web` returned five PASS lines including 24 decision states, 486 paths, 23 seeded rounds and four matching fixture files. `npm --prefix web test` passed 669 tests in 12 files. `npm --prefix web run lint` and `npm --prefix web run build` passed.
+- Played all four levels with `npm --prefix web run preview`. Trade counts were 10, 5, 10 and 12. Buying all clues cost 3, 4, 4 and 6 points. Best starting values matched +1.00, 0.00, +1.20 and +0.16. First Look offered one clue and replay reproduced the result. Returned to selection and opened practice. Stopped preview and verified the picker at http://localhost:5173/.
+- `npm --prefix web ci --offline --no-audit` passed in a temporary copy of the package files. npm warned about the fsevents install script. No dependency or script approval changes.
+- Owner check pending. Play The Short Round before reading its answer. Explain why fewer future trades reduce what a clue is worth.
+
+### T14
+
+- Confirmed T13 with 669 passing tests. Added strict challenge parsing and clean home recovery. Invitations use only v, level and seed on the serving origin. Results share separately after commitment. Both support native sharing by click, copying and selectable text.
+- `python3 tools/verify.py --web` produced five PASS lines including all four fixture matches. `npm --prefix web test` passed 726 tests across 13 files, including 57 challenge checks. All 23 reference worlds reproduced. `npm --prefix web run lint` and `npm --prefix web run build` passed.
+- `npm --prefix web run preview` verified the copied seed 26 invitation in two fresh tabs. Both started unpaid with 489 buys and 511 sells. All 1,000 directions, both clues (+12, −8), the chosen trades and both parallel replay columns matched. Buying twice and choosing A gave −4. Refresh reset the round. Seeds 0 and 4294967295 opened. Leading zero, overflow and duplicate seeds showed recovery to clean home. Stopped preview.
+- Confirmed Copy link in the browser. Native sharing and blocked clipboard paths were tested with mocks. No invitation or score was sent. `npm --prefix web ci --offline --no-audit` passed in a temporary package copy with the existing fsevents script warning.
+- Owner check pending. Locally open http://localhost:5173/?v=1&level=second_clue&seed=26 and copy the invitation into another window. After deployment open a deployed invitation on a second device and compare the first clue before discussing answers.
+
+### T15
+
+- Confirmed T14 with 726 passing tests. LocalStorage schema 1 records completed scores once per attempt. First scores are grouped by rule version, level and seed. Replays, repeat visits and practice appear separately. No personal details, choices, trade sequences or in-progress answers are saved.
+- `python3 tools/verify.py --web` produced five PASS lines. `npm --prefix web test` passed 743 tests across 14 files, including 17 progress tests. `npm --prefix web run lint` and `npm --prefix web run build` passed. `npm --prefix web ci --offline --no-audit` passed in a temporary package copy with the existing fsevents warning.
+- `npm --prefix web run preview -- --port 4185` isolated browser tests from the regular game. Refresh and a fresh tab opened seed 26 unpaid with identical visible evidence. A −3 first score stayed unchanged after a +57 repeat and +60 replay. Practice and practice replay persisted separately. A sixth completion in a second tab updated history without raising the first-attempt count. Cancel preserved the records. Confirmed deletion reset both tabs and survived reload. Stopped preview.
+- Storage denial, failed writes and invalid or unsupported data were simulated in tests. Temporary scores last in memory only. Private browsing can discard saved data on close. Storage is browser and origin specific. Simultaneous writes across tabs are not transactional.
+- Owner check pending. At http://localhost:5173/ finish a test round, return home, clear progress and refresh. Confirm zero completed levels and explain why another phone has separate scores.
+
+### T16
+
+- Confirmed T15 with 743 tests. Initial Chrome checks found 24px disclosures and share fields, a 40px-wide practice control and lost focus after navigation and purchase. Fixed target sizes, keyboard order and focus, named the scrollable order history and math controls, added a persistent result announcement and reduced-motion rules. Practice displays the existing settlement outcome. No engine or fixture changes.
+- Automated checks. `python3 tools/verify.py --web` produced five PASS lines. `npm --prefix web test` passed 749 tests in 15 files including six new accessibility tests. `npm --prefix web run lint` and `npm --prefix web run build` passed. `npm --prefix web ci --offline --no-audit` passed in a temporary package copy with the existing fsevents warning.
+- Browser checks. `npm --prefix web run preview -- --port 4186` served the production build. A temporary headless Chrome harness ran 29 screen checks at each of 320×568, 375×667 and 1440×900. No measured horizontal overflow, controls below 44×44 CSS pixels or unnamed interactive controls. Lowest measured text contrast was 6.02 to 1. Verified Tab and Enter, visible focus, emulated touch, reduced motion, and the polite result announcement in the accessibility tree.
+- Exercised practice, all four levels, purchases, results, expanded tables, replay, level navigation, progress reset, sharing and invalid-link recovery. Simulated rejected sharing and blocked clipboard access in Chrome. Automated tests covered cancellation and unsupported payloads. Stopped the preview.
+- Manual checks pending. At http://localhost:5173/ play with Tab and Enter, then on a physical phone using one thumb. Check the mobile browser bar, actual screen reader speech and the native share sheet. Browser emulation cannot confirm these.
+
+### T17
+
+- Confirmed T16 with 749 passing tests. Prepared the neutral script and five local invitations in docs/PLAYTEST.md. Verified all nine link occurrences against the browser-tested set. The blank three-slot worksheet is outside the web build. `git check-ignore -v private/T17-worksheet.md` confirmed exclusion from Git.
+- Automated checks. `python3 tools/verify.py --web` returned five PASS lines. `npm --prefix web test` passed 749 tests in 15 files. `npm --prefix web run lint` and `npm --prefix web run build` passed. `npm --prefix web ci --offline --no-audit` passed in a temporary package copy with the existing fsevents warning.
+- Browser checks only. `npm --prefix web run preview -- --port 4187 --strictPort` served the production build at http://localhost:4187/. Left it running for the facilitator. In a temporary Chrome profile at 375×667, all 23 reference invitations across four levels opened unplayed. Checked paid A decisions, fee deductions, decision feedback, both trade sequences, free B replays and reopening invitations. After reload, 23 first attempts and 23 replays persisted. A repeat raised history to 47 while first attempts stayed at 23. Seed 26 with one clue gave A −3, same-fee B +57 and 0.00 expected points forgone.
+- Technical findings. No reproducible game bugs in these checks. No participant observations or usability conclusions.
+- Human checks pending. Observe three consenting volunteers individually if available. Whether one uncoached player can reach a decision remains untested. Note help, hesitation, expectations, time to choice and completion around 90 seconds, purchases and comprehension privately. Log issues by impact and reproduction steps.
+
+### T18 · Technical usability review
+
+- Confirmed T17 with 749 tests. No completed observations were available. Used the companion PDF page 22 checklist. No game calculation error or blocked action reproduced.
+- High impact. In Chrome at 568×320, open One More Clue seed 26, scroll the first purchase near the bottom and double tap at the same point. Before the fix, focus scrolled the page under the second tap. At y=290 it spent 4 points and at y=300 it chose B. Pointer purchases now focus the reveal without scrolling. Keyboard purchases still scroll to the reveal. All 12 double taps across both offers and six positions kept the correct fee and left both markets selectable.
+- Direct challenges now explain the dealer's side, optional clues, fees and when the market choice becomes final. The review distinguishes the current fee from possible later fees and explains points forgone. Two new regression tests failed before the changes and passed afterward.
+- Automated checks. `python3 tools/verify.py --web` returned five PASS lines. `npm --prefix web test` passed 751 tests in 15 files. `npm --prefix web run lint`, `npm --prefix web run build` and `git diff --check` passed. `npm --prefix web ci --offline --no-audit` passed in a temporary copy with the existing fsevents script warning.
+- Browser checks. `npm --prefix web run preview -- --port 4187 --strictPort` served the build. At widths 320, 375 and 1440, seed 26 showed 489 buys, 511 sells and +12. Buying once and choosing A gave four wins, −3 net, +57 in B and 0.00 forgone. The breakdown matched +1.20 − 0.00 + 0.80 − 5.00. Buying twice gave −4 with 1.00 forgone. Seed 0 by keyboard gave loss then win, −4 and 0.00 forgone. Both free five-trade choices received full credit. Histories and replay tables matched across sizes. Bad link recovery, returning player counts, simulated denied storage and simulated cancelled sharing passed. Stopped preview.
+- Manual checks pending. At http://localhost:5173/?v=1&level=second_clue&seed=26 repeat the landscape tap and check the dealer role and fee without coaching. No human comprehension, physical phone comparison or native share sheet verified.

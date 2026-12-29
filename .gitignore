@@ -11,3 +11,9 @@ private/
 *.log
 playwright-report/
 test-results/
+
+# Local design-study bundle and superseded review captures
+/docs/design/runtime/
+/docs/design/screens/*.png
+/docs/design/screens/d02/
+/docs/design/screens/d03/

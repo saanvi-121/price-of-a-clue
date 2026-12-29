@@ -1,0 +1,118 @@
+import { useEffect, useReducer, useState } from 'react'
+import type { Level, Market } from './engine/world'
+import { playerView } from './game/playerView'
+import { commit, newPractice, replay, type PracticeRound } from './game/practice'
+import { SoundProvider } from './ui/Sound'
+import { ArchiveNav } from './ui/ArchiveNav'
+import { Landing, Practice } from './ui/Screens'
+import { MarketChoice, PracticeSummary } from './ui/PracticeRound'
+import { createRound, mainRoundReducer, roundReducer, roundView, type Round } from './game/round'
+import { challengeLink, leaveChallenge, parseChallenge } from './lib/challenge'
+import { createProgress, type Progress } from './lib/progress'
+import { InformationShop } from './ui/InformationShop'
+
+function MainRound({ initial, onHome, onPlay, progress }: {
+  progress: Progress
+  initial: Round
+  onHome: () => void
+  onPlay: (level: Level) => void
+}) {
+  const [state, dispatch] = useReducer(mainRoundReducer, initial)
+  const view = roundView(state)
+  const net = view.result?.net
+  useEffect(() => {
+    if (net !== undefined) progress.record(state, net, false)
+  }, [progress, state, net])
+
+  return (
+    <InformationShop view={view} dispatch={dispatch} onHome={onHome} onPlay={onPlay}
+      invitation={challengeLink(window.location.origin, state.world)} />
+  )
+}
+
+function startRound(level: Level, seed: number) {
+  const ready = createRound(level, seed)
+  return roundReducer(ready, { type: 'inspect', step: ready.step })
+}
+
+export default function App() {
+  const [mainRound, setMainRound] = useState<Round | 'invalid' | null>(() => {
+    const challenge = parseChallenge(window.location.search)
+    if (!challenge || challenge === 'invalid') return challenge
+    return startRound(challenge.level, challenge.seed)
+  })
+
+  function play(level: Level, seed = crypto.getRandomValues(new Uint32Array(1))[0]) {
+    leaveChallenge()
+    setRound(null)
+    setPracticing(false)
+    setMainRound(startRound(level, seed))
+  }
+
+  const [practicing, setPracticing] = useState(false)
+  const [round, setRound] = useState<PracticeRound | null>(null)
+
+  const [progress] = useState(createProgress)
+  useEffect(() => {
+    if (round?.result) progress.record(round, round.result.total, true)
+  }, [progress, round])
+
+  function home() {
+    leaveChallenge()
+    setMainRound(null)
+    setRound(null)
+    setPracticing(false)
+  }
+
+  function choose(market: Market) {
+    setRound(current => current === round && current ? commit(current, market) : current)
+  }
+
+  function practice() {
+    home()
+    setPracticing(true)
+  }
+
+  const current = mainRound === 'invalid' ? 'invalid' : mainRound?.world.level ?? (practicing ? 'practice' : 'home')
+  let screen
+  if (mainRound === 'invalid') {
+    screen = (
+      <main className="practice">
+        <h1>We couldn’t open this challenge</h1>
+        <p className="intro">Check that you copied the whole link, or start a new round.</p>
+        <button onClick={home}>Back to start</button>
+      </main>
+    )
+  } else if (mainRound) {
+    screen = <MainRound progress={progress} key={mainRound.world.level} initial={mainRound} onPlay={play} onHome={home} />
+  } else if (!practicing) {
+    screen = <Landing progress={progress} onStart={practice} onPlay={play} />
+  } else {
+    screen = (
+      <main className="practice">
+        <header>
+          <h1>Practice</h1>
+          <button className="quiet" onClick={home}>Back to start</button>
+        </header>
+        {!round ? (
+          <Practice onContinue={() => setRound(newPractice())} />
+        ) : round.result ? (
+          <PracticeSummary
+            result={round.result}
+            onReplay={() => setRound(replay(round))}
+            onNew={() => setRound(newPractice(round.world.seed))}
+          />
+        ) : (
+          <MarketChoice history={playerView(round.world)} onChoose={choose} />
+        )}
+      </main>
+    )
+  }
+
+  return (
+    <SoundProvider>
+      <ArchiveNav current={current} progress={progress} onHome={home} onPlay={play} onStart={practice} />
+      {screen}
+    </SoundProvider>
+  )
+}
