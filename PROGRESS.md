@@ -1,6 +1,6 @@
 # Progress
 
-T18 and D01–D04 are technically complete. The approved visual identity is frozen. T19 passed locally. The owner approved the revised landing page and t19-rc2. T20 is paused for publication approval. Local candidate t20-rc1 integrates the sanitized license and portfolio documentation. The existing public license commit still contains a personal email. T21 has not started. Physical-device, screen-reader and human playtests remain pending.
+T01–T20 and D01–D04 are technically complete. The [production game](https://price-of-a-clue.vercel.app/) passed signed-out browser checks. Second-device, actual screen-reader and volunteer checks remain pending. T21 has not started.
 
 | Task | Day | Result | Technical | Evidence or blocker | Owner check |
 |---|---|---|---|---|---|
@@ -23,7 +23,7 @@ T18 and D01–D04 are technically complete. The approved visual identity is froz
 | T17 | 29 Dec | Prepare the first playtest | Passed | Protocol and blank private sheet ready. 749 tests and 23 browser invitations passed | Untested with people |
 | T18 | 29 Dec | Fix the biggest problem first | Passed | Reproduced and fixed unintended purchases and commitment on double tap. 751 tests and page 22 browser checks passed | Pending |
 | T19 | 29 Dec | [Clean release candidate](docs/RELEASE.md) | Passed locally | t19-rc2 · t19-rc1 and d7798f2 retained | RC2 approved |
-| T20 | 29 Dec | Check the published game | On hold | Local t20-rc1 prepared. No production URL. | Review candidate and proposed main replacement |
+| T20 | 29 Dec | [Check the published game](https://price-of-a-clue.vercel.app/) | Passed in Chrome | Initial deployment bfb0a91 · 156 screen checks · seed 26 reproduced | Open the invitation on a physical phone |
 | T21 | 30 Dec | Build the research sandbox | Pending | - | Pending |
 | T22 | 30 Dec | Run the small research exercise | Pending | - | Pending |
 | T23 | 31 Dec | Document and reproduce the result | Pending | - | Pending |
@@ -241,3 +241,17 @@ Record actual commands, results, local commit IDs, the next task and any open ch
 - Local `t20-rc1` combines the cleaned histories with the [approved scope](LICENSE-SCOPE.md), README and gallery. The web, reference and tools trees are unchanged from t19-rc2. Reviewed reachable history and candidate files for personal email, common credential patterns and participant records. No matches requiring removal.
 - Clean offline installation, 763 tests in 18 files, five Python groups, ESLint and production build passed. Optional fsevents script warning only. Seed 26 retained −3 and +57 with identical fees and 0.00 forgone.
 - Publication paused for owner review. No push or deployment. The existing public root still exposes the previous email. Public browser, device, screen-reader and volunteer checks remain pending. T21 has not started.
+
+### T20 · GitHub publication
+
+- The owner approved the exact update. Verified the original single LICENSE root, no extra refs, no open pull requests and no active main rules. Replaced only main with an explicit lease. The [public repository](https://github.com/saanvi-121/price-of-a-clue) serves [`bfb0a91bee74a30f28e1fa05f22baf81da71e8fb`](https://github.com/saanvi-121/price-of-a-clue/commit/bfb0a91bee74a30f28e1fa05f22baf81da71e8fb). No tags or backup refs published.
+- A fresh credential-free clone matched the approved SHA. Git integrity passed. All six commits have the approved noreply identity for both author and committer. No Gmail address or suspected credential matched the 178 reachable objects. Replacing main cannot recall cached copies or earlier clones.
+- Signed-out Chrome rendered the public README and [gallery](https://github.com/saanvi-121/price-of-a-clue/blob/main/docs/gallery/README.md). All three README and four gallery images decoded with nonzero display dimensions and descriptive alt text.
+
+### T20 · Production verification
+
+- Vercel showed the public domain as Ready from main at `bfb0a91bee74a30f28e1fa05f22baf81da71e8fb`. All 24 public build files matched the clean release build byte for byte. The [release log](docs/RELEASE.md#production-verification) records the browser checks and limitations.
+- Fresh signed-out Chrome profiles completed practice and all four chapters. Checked purchases, reveal and skip, audio, settlement, decision analysis, progress after reload, replay, challenge links and mobile layouts. No missing assets or console errors appeared in the responsive run.
+- [Seed 26](https://price-of-a-clue.vercel.app/?v=1&level=second_clue&seed=26) reproduced −3 in A and +57 in B with 3 points in fees in both markets and 0.00 expected points forgone after one clue and A.
+- Rechecked 763 tests in 18 files, five Python groups, ESLint and the production build. All passed. No application or model changes.
+- Pending owner check. Open the challenge in a private window on a second physical device, buy once and choose A. Native sharing, listening comfort, volunteer playtesting and actual screen-reader validation remain unverified.

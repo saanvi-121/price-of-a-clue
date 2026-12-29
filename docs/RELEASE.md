@@ -1,6 +1,8 @@
-# The Price of a Clue · T20 release candidate
+# The Price of a Clue · T20 production release
 
-Local **t20-rc1** combines the approved t19-rc2 application with the license, scope notice, README, gallery and release records. Resolve its exact commit with `git rev-parse t20-rc1`. No public release or production deployment exists. The frozen application tree is `b41509c6285f09bcef6be83779f3a5c744a2b9da` (verify with `git rev-parse t19-rc2:web`).
+[Play the game](https://price-of-a-clue.vercel.app/) · [Seed 26](https://price-of-a-clue.vercel.app/?v=1&level=second_clue&seed=26) · [GitHub](https://github.com/saanvi-121/price-of-a-clue)
+
+The initial production deployment used [`bfb0a91bee74a30f28e1fa05f22baf81da71e8fb`](https://github.com/saanvi-121/price-of-a-clue/commit/bfb0a91bee74a30f28e1fa05f22baf81da71e8fb) from `main` (local tag `t20-rc1`). The application tree is `b41509c6285f09bcef6be83779f3a5c744a2b9da`. The documentation update leaves that tree unchanged.
 
 ## Changes since t19-rc1
 
@@ -28,7 +30,7 @@ npm --prefix web run preview -- --host 127.0.0.1 --port 4196 --strictPort
 
 An incomplete cache stops the offline install. No Python service, credentials, external assets or environment variables are required by the browser. The local macOS install warned about an unapproved optional fsevents 2.3.3 script. No script approval was added. No online vulnerability audit or Linux cloud build was performed.
 
-## Evidence
+## Local preview evidence
 
 Five Python groups and all 763 tests passed, with clean lint and build. In the local production preview, four chapters, practice separation, purchases, settlement, decision explanations, same-round replay and selectable sharing fallbacks passed. In RC1, a seed 26 invitation reproduced the same history, first clue and expanded results in two fresh Chrome profiles. RC2 confirmed the same score. After buying once and choosing A, net was −3 versus +57 in B, both with 3 points in fees and 0.00 expected points forgone for A. A realized loss can follow a sound decision.
 
@@ -49,23 +51,33 @@ A restore-tested private backup is outside the repository. Old objects may also 
 
 The clean offline install used the committed lockfile and 192 cached packages. The optional fsevents warning remained. No script approval was added. All 763 tests across 18 files, five Python reference groups, ESLint and the TypeScript/Vite build passed. The application, third-party notices, fonts, reference fixtures and verification tools match t19-rc2. The README and gallery use seven genuine D04 and RC2 production captures.
 
-## T20 publication hold
+## T20 GitHub publication
 
-The [public destination](https://github.com/saanvi-121/price-of-a-clue) advertised only the independent license root on main. Its single file is the MIT license. The commit metadata contains a personal email. The license text contains the copyright holder’s name, without an email. No production URL or deployed commit exists for the game.
+- The owner approved the exact update. Verified the original single LICENSE root, no extra refs, no open pull requests and no active main rules. Replaced only main with an explicit lease. The [public repository](https://github.com/saanvi-121/price-of-a-clue) initially published [`bfb0a91bee74a30f28e1fa05f22baf81da71e8fb`](https://github.com/saanvi-121/price-of-a-clue/commit/bfb0a91bee74a30f28e1fa05f22baf81da71e8fb). No tags or backup refs published.
+- A fresh credential-free clone matched the approved SHA. Git integrity passed. All six commits have the approved noreply identity for both author and committer. No Gmail address or suspected credential matched the 178 reachable objects. Replacing main cannot recall cached copies or earlier clones.
+- Signed-out Chrome rendered the public README and [gallery](https://github.com/saanvi-121/price-of-a-clue/blob/main/docs/gallery/README.md). All three README and four gallery images decoded with nonzero display dimensions and descriptive alt text.
 
 The owner approved the [MIT scope and exclusions](../LICENSE-SCOPE.md). The original license file is byte-identical. Local root `4807d551cde336d6a515e99e888ada58b67072d3` preserves the original author name, message, tree and both timestamps. GitHub committed and signed the original. The local recreation uses the owner's noreply identity for author and committer and carries no GitHub signature. Both source histories and pending documentation were backed up privately before integration.
 
-The proposed replacement of main is a non-fast-forward update. The signed public root must stay outside the published ancestry. Updating a ref cannot recall prior clones or guarantee removal from caches. Neither the original root nor any backup refs should be uploaded.
+## Production verification
 
-## Publication review
+The Vercel Hobby dashboard showed the domain as Ready and linked the initial deployment to the commit above. All 24 files served from the production origin matched the clean build. The release configuration uses the web root, Vite, Node 26.x, npm ci, npm run build and dist output. The application needs no environment variables.
 
-1. Obtain separate approval for the exact t20-rc1 commit and remote update. Recheck every advertised ref, open pull request and rule. Stop if anything has changed. Limit the replacement to main with an explicit lease on the exact original SHA in the private backup. Leave local tags local unless separately approved.
-2. Verify remote main matches the approved SHA, then obtain deployment approval. Keep private notes and raw audio outside version control.
-3. After authorization, import the reviewed branch into Vercel with root **web**, framework **Vite**, Node **26.x**, install **npm ci**, build **npm run build**, output **dist**. Leave environment variables empty. Review access protection before importing, since import can start a deployment. A hosted build may need package registry access.
-4. Reserve public-domain checks for T20. A loopback invitation only works on the serving computer. Browser history and preferences do not migrate between origins. Physical-device, actual screen-reader, listening comfort, native share-sheet and human playtests remain pending.
+| Signed-out Chrome check | Result |
+|---|---|
+| Access and navigation | No login required. The experiment shortcut, both explanations, tutorial, practice and four scored chapters worked. |
+| Layout | 156 screen checks passed across 320×568, 375×812, 568×320, 768×1024, 1024×768 and 1440×960. No overflow, undersized controls or missing control names flagged by the checks. No console or asset errors observed. |
+| Evidence | Purchase, keyboard seal opening, skip, reduced motion and the faster second reveal worked. Repeated taps kept fees at 3 then 4 and did not commit a market. |
+| Outcomes | All chapters reached settlement, expandable decision feedback and parallel strategy comparisons. Practice stayed outside the four scored first attempts. History persisted across reloads. |
+| Challenges | Two independent profiles produced matching histories, first clues and expanded results. Reopening started unplayed. Replay, seed 0, invalid seed recovery and separate invitation and result copy fallbacks passed. |
+| Audio | Playback advanced for piano and all four effects. Independent switches, mute, saved settings and simulated playback rejection passed. An initial fixed-delay piano check ran too early to confirm playback. The repeat waited for actual media progress. |
+
+**Seed 26.** Buy the first clue and choose A. The historical win pays no trading points. Gross trading profit is 0 in A and +60 in B. Both pay the same 3-point fee, giving **−3 in A and +57 in B**. Expected points forgone remain **0.00** in the review and replay.
+
+**Pending manual checks.** Mobile sizes were emulated on one computer. Open the public invitation on a second physical device without signing in. Check native sharing and listening comfort. Actual screen-reader validation and volunteer playtesting remain pending.
 
 The [asset manifest](design/README.md#asset-manifest) documents the project drawings, generated illustrations, original Sound exports and locally hosted fonts. Preserve all three SIL OFL notices under web/public/fonts and the [bundled software notices](../web/public/THIRD-PARTY-NOTICES.txt). Generated media has no separate open-source license attached. This provenance review does not grant a blanket redistribution license for the repository.
 
 ## Recovery
 
-The privacy-updated rollback checkpoint is `d7798f2c9e6c800030132db8490f32180394e051`. It contains the same web tree as t19-rc1 (f47b2fb), which remains available for the previous landing page. To recover locally, create a separate detached worktree with `git worktree add --detach ../clue-recovery d7798f2c9e6c800030132db8490f32180394e051` and repeat the checks there. The T01 baseline predates the game. There is no previous live deployment to restore. For subsequent releases, retain the last verified deployment ID. After explicit approval, promote that deployment or prepare a reviewed revert on a branch. Never rewrite shared history.
+The privacy-updated rollback checkpoint is `d7798f2c9e6c800030132db8490f32180394e051`. It contains the same web tree as t19-rc1 (f47b2fb), which remains available for the previous landing page. To recover locally, create a separate detached worktree with `git worktree add --detach ../clue-recovery d7798f2c9e6c800030132db8490f32180394e051` and repeat the checks there. The T01 baseline predates the game. For recovery, identify the verified deployment by its exact source commit in Vercel and confirm its domain and build before promotion. After explicit approval, promote that deployment or prepare a reviewed revert on a branch. Never rewrite shared history.

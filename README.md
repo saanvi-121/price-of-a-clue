@@ -6,10 +6,7 @@ You’re the dealer. Two markets offer the same prices, but in one of them some 
 
 Choose a market now, or buy a clue first. After the round, compare what you could reasonably expect with what actually happened.
 
-[Run locally](#run-locally) · [Picture guide](docs/gallery/README.md) · [Model and assumptions](SPEC.md) · [Release status](docs/RELEASE.md)
-
-**Live demo pending.** The game runs locally while publication is under review.
-<!-- Add the verified signed-out production link and seed 26 invitation after T20. -->
+**[Play the game](https://price-of-a-clue.vercel.app/)** · [Try seed 26](https://price-of-a-clue.vercel.app/?v=1&level=second_clue&seed=26) · [Run locally](#run-locally) · [Picture guide](docs/gallery/README.md) · [Model and assumptions](SPEC.md) · [Release status](docs/RELEASE.md)
 
 ![The dark green chapter cover with two illustrated market cards, a practice option and the four chapters](docs/gallery/rc2-home.png)
 
@@ -26,7 +23,7 @@ In **One More Clue**, you face ten trades. The first clue costs three points. Th
 <details>
 <summary>Try seed 26, then see how a good decision loses three points</summary>
 
-With the [local server](#run-locally) running, [open the challenge](http://127.0.0.1:5173/?v=1&level=second_clue&seed=26). Buy the first clue, open the envelope and choose A.
+[Open the challenge](https://price-of-a-clue.vercel.app/?v=1&level=second_clue&seed=26). Buy the first clue, open the envelope and choose A.
 
 The clue shows a dealer win. Market A now has a 62.5% chance of being the random market. Even a loss on the next clue would leave A ahead, so paying one more point cannot improve the choice.
 
