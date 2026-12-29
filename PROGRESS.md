@@ -1,6 +1,6 @@
 # Progress
 
-T18 and D01–D04 are technically complete. The approved visual identity is frozen. T19 and T21 have not started. Physical-device, screen-reader and human playtests remain pending.
+T18 and D01–D04 are technically complete. The approved visual identity is frozen. T19 passed locally. Publication awaits owner review. T20 and T21 have not started. Physical-device, screen-reader and human playtests remain pending.
 
 | Task | Day | Result | Technical | Evidence or blocker | Owner check |
 |---|---|---|---|---|---|
@@ -22,7 +22,7 @@ T18 and D01–D04 are technically complete. The approved visual identity is froz
 | T16 | 28 Dec | Make the game easy to operate | Passed | 749 tests, reference checks, lint, build and 87 Chrome screen checks across three widths passed | Pending |
 | T17 | 29 Dec | Prepare the first playtest | Passed | Protocol and blank private sheet ready. 749 tests and 23 browser invitations passed | Untested with people |
 | T18 | 29 Dec | Fix the biggest problem first | Passed | Reproduced and fixed unintended purchases and commitment on double tap. 751 tests and page 22 browser checks passed | Pending |
-| T19 | 29 Dec | Prepare a clean release build | Pending | - | Pending |
+| T19 | 29 Dec | [Clean release candidate](docs/RELEASE.md) | Passed locally | t19-rc1 · application checkpoint 719319f | Review identity and authorize destination |
 | T20 | 29 Dec | Check the published game | Pending | - | Pending |
 | T21 | 30 Dec | Build the research sandbox | Pending | - | Pending |
 | T22 | 30 Dec | Run the small research exercise | Pending | - | Pending |
@@ -210,3 +210,11 @@ Record actual commands, results, local commit IDs, the next task and any open ch
 - Automated checks. `python3 tools/verify.py --web` returned five PASS lines. `npm --prefix web test` passed 751 tests in 15 files. `npm --prefix web run lint`, `npm --prefix web run build` and `git diff --check` passed. `npm --prefix web ci --offline --no-audit` passed in a temporary copy with the existing fsevents script warning.
 - Browser checks. `npm --prefix web run preview -- --port 4187 --strictPort` served the build. At widths 320, 375 and 1440, seed 26 showed 489 buys, 511 sells and +12. Buying once and choosing A gave four wins, −3 net, +57 in B and 0.00 forgone. The breakdown matched +1.20 − 0.00 + 0.80 − 5.00. Buying twice gave −4 with 1.00 forgone. Seed 0 by keyboard gave loss then win, −4 and 0.00 forgone. Both free five-trade choices received full credit. Histories and replay tables matched across sizes. Bad link recovery, returning player counts, simulated denied storage and simulated cancelled sharing passed. Stopped preview.
 - Manual checks pending. At http://localhost:5173/?v=1&level=second_clue&seed=26 repeat the landscape tap and check the dealer role and fee without coaching. No human comprehension, physical phone comparison or native share sheet verified.
+
+### T19 · Local release candidate
+
+- D01–D04 technically complete. The frozen design and game logic remain unchanged. The original branch held only the T01 baseline. Saved reviewed application source, lockfile, fixtures, assets, license notices and supporting documents at `719319fbef4a3154a8abe07d4cf47182e7200dbc`. This is the local rollback checkpoint. The [release notes](docs/RELEASE.md) identify the candidate by local tag `t19-rc1`.
+- In a clean local Git clone without dependencies or output, `python3 tools/verify.py --web` passed five groups. `npm --prefix web ci --offline --no-audit --no-fund` installed 192 cached packages. npm warned about optional fsevents install scripts. No approval granted. `npm --prefix web test` passed 761 tests in 17 files. ESLint and the TypeScript/Vite production build passed. No Python server was needed.
+- Isolated Chrome on port 4195 passed practice separation, all four levels, paid evidence, settlement, decision analysis, comparisons, replay, selectable invitation and result fallbacks, seed 0 and malformed-link recovery. Two fresh profiles matched the seed 26 history, first clue and expanded results, preserved local progress and reopened unplayed. After one purchase and A, the same 3-point fee gave −3 in A and +57 in B with 0.00 expected points forgone.
+- Reviewed tracked paths, size, lockfile origins, asset provenance and common credential patterns. No matching secrets or individual playtest records found in candidate content. Private files, environment files, dependencies, generated bundles and historical captures remain excluded. The largest intentional file is a design source image under 3.5 MB. Git author metadata contains a non-noreply email. Review it before authorizing upload.
+- No remote, upload or deployment. No cloud build, online dependency audit or device validation. Human playtesting, physical-device testing and real screen-reader checks remain pending. Owner review of the exact repository, visibility, branch, candidate and hosting access is required before publication.
