@@ -1,6 +1,6 @@
 # Progress
 
-T18 and D01–D04 are technically complete. The approved visual identity is frozen. T19 passed locally. Publication awaits owner review. T20 and T21 have not started. Physical-device, screen-reader and human playtests remain pending.
+T18 and D01–D04 are technically complete. The approved visual identity is frozen. T19 passed locally. The revised landing page and t19-rc2 await owner approval. T20 and T21 have not started. Physical-device, screen-reader and human playtests remain pending.
 
 | Task | Day | Result | Technical | Evidence or blocker | Owner check |
 |---|---|---|---|---|---|
@@ -22,7 +22,7 @@ T18 and D01–D04 are technically complete. The approved visual identity is froz
 | T16 | 28 Dec | Make the game easy to operate | Passed | 749 tests, reference checks, lint, build and 87 Chrome screen checks across three widths passed | Pending |
 | T17 | 29 Dec | Prepare the first playtest | Passed | Protocol and blank private sheet ready. 749 tests and 23 browser invitations passed | Untested with people |
 | T18 | 29 Dec | Fix the biggest problem first | Passed | Reproduced and fixed unintended purchases and commitment on double tap. 751 tests and page 22 browser checks passed | Pending |
-| T19 | 29 Dec | [Clean release candidate](docs/RELEASE.md) | Passed locally | t19-rc1 · application checkpoint 719319f | Review identity and authorize destination |
+| T19 | 29 Dec | [Clean release candidate](docs/RELEASE.md) | Passed locally | t19-rc2 · t19-rc1 and 719319f retained | Review RC2 before publication |
 | T20 | 29 Dec | Check the published game | Pending | - | Pending |
 | T21 | 30 Dec | Build the research sandbox | Pending | - | Pending |
 | T22 | 30 Dec | Run the small research exercise | Pending | - | Pending |
@@ -218,3 +218,10 @@ Record actual commands, results, local commit IDs, the next task and any open ch
 - Isolated Chrome on port 4195 passed practice separation, all four levels, paid evidence, settlement, decision analysis, comparisons, replay, selectable invitation and result fallbacks, seed 0 and malformed-link recovery. Two fresh profiles matched the seed 26 history, first clue and expanded results, preserved local progress and reopened unplayed. After one purchase and A, the same 3-point fee gave −3 in A and +57 in B with 0.00 expected points forgone.
 - Reviewed tracked paths, size, lockfile origins, asset provenance and common credential patterns. No matching secrets or individual playtest records found in candidate content. Private files, environment files, dependencies, generated bundles and historical captures remain excluded. The largest intentional file is a design source image under 3.5 MB. Git author metadata contains a non-noreply email. Review it before authorizing upload.
 - No remote, upload or deployment. No cloud build, online dependency audit or device validation. Human playtesting, physical-device testing and real screen-reader checks remain pending. Owner review of the exact repository, visibility, branch, candidate and hosting access is required before publication.
+
+### Pre-T20 · Landing-page communication and t19-rc2
+
+- Revised the hero, premise, four stages, audience and optional explanations while preserving the approved look. Learn about the experiment moves focus without starting a game. No new artwork, links to unpublished destinations, data collection or package changes.
+- All 763 tests passed in 18 files, including two new landing regressions. Python reference verification passed all five groups. Lint and production build passed.
+- Production Chrome checks passed at 320, 375, 768, 1024 and 1440 px for play, practice, the experiment shortcut, both disclosures, chapter selection, navigation, sound and progress access. Verified four levels, practice separation, purchases, analysis, replay and sharing fallbacks. Seed 26 after one clue and A still gives −3 versus +57 at the same 3-point fee and 0.00 expected points forgone.
+- Candidate tag `t19-rc2` follows `t19-rc1` (8e66c7d). Original rollback checkpoint 719319f retained. Owner approval, physical-device checks, real screen readers and human testing remain pending. No publication, T20 or T21.

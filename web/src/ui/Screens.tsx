@@ -16,15 +16,22 @@ export function Landing({ onStart, onPlay, progress }: LandingProps) {
     <main>
       <section className="hero">
         <div>
-          <small className="kicker">A game of imperfect information</small>
+          <small className="kicker">An interactive math game</small>
           <h1 ref={focusOnMount} tabIndex={-1}>The Price<br /><em>of a Clue</em></h1>
-          <p className="intro">Two markets. One decision.<br />How much would you pay for a clue?</p>
+          <p className="tagline">How much would you pay to know more?</p>
+          <p className="intro">In one market, some customers know more than you do. Spend points on clues or pick A or B now for the whole round.</p>
           <div className="hero-actions">
             <button onClick={() => onPlay(levelOrder[0])}>Play with clues</button>
             <button className="quiet practice-start" aria-label="Start" aria-describedby="practice-label" onClick={onStart}>
               <span>Start</span> <span id="practice-label">practice</span>
             </button>
           </div>
+          <button className="quiet learn" onClick={() => {
+            const heading = document.getElementById('experiment')
+            heading?.focus({ preventScroll: true })
+            heading?.scrollIntoView?.({ block: 'start' })
+          }}>Learn about the experiment</button>
+          <p className="scope-note">No finance experience required. All points are fictional.</p>
         </div>
         <img src="/art/cards.webp" width="1280" height="1024" alt="Two evidence cards marked A and B beneath a brass lens." />
       </section>
@@ -43,15 +50,8 @@ export function Landing({ onStart, onPlay, progress }: LandingProps) {
           ))}
         </ol>
       </section>
+      <Experiment />
       <ProgressPanel progress={progress} />
-      <section className="rules">
-        <h2>How to play</h2>
-        <dl className="grid gap-6 sm:grid-cols-3">
-          <div><dt>Read the history</dt><dd>Look at past buys and sells in Market A for free.</dd></div>
-          <div><dt>Price the evidence</dt><dd>Spend points to see how a past trade ended, or keep your points.</dd></div>
-          <div><dt>Pick a market</dt><dd>Choose A or B for all future trades. Your score is what you earn after clue fees.</dd></div>
-        </dl>
-      </section>
       {import.meta.env.DEV && (
         <details>
           <summary>Test a round</summary>
@@ -63,6 +63,61 @@ export function Landing({ onStart, onPlay, progress }: LandingProps) {
         </details>
       )}
     </main>
+  )
+}
+
+function Experiment() {
+  return (
+    <section className="rules experiment" aria-labelledby="experiment">
+      <div className="experiment-intro">
+        <div>
+          <small className="kicker">The experiment</small>
+          <h2 id="experiment" tabIndex={-1}>Is the next clue worth its price?</h2>
+        </div>
+        <p>You’re the dealer. When a customer buys, you sell. In one market, some customers know
+          the final value in advance. That makes it less profitable for you on average. You don’t
+          know which market it is. Would a clue change your pick enough to justify its cost?</p>
+      </div>
+      <h2>How to play</h2>
+      <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div><dt>01 · Investigate</dt><dd>Inspect 1,000 past orders in Market A for free. You see which way customers traded. How did those trades end?</dd></div>
+        <div><dt>02 · Information Marketplace</dt><dd>Buy a clue to uncover a past result, or keep your points. Each fee comes off your score once.</dd></div>
+        <div><dt>03 · Choose a market</dt><dd>Commit to A or B for the entire round. Only future trades count toward trading profit.</dd></div>
+        <div><dt>04 · Review the result</dt><dd>See your profit after fees. Then check whether each choice made mathematical sense given what you knew.</dd></div>
+      </dl>
+      <div className="experiment-notes">
+        <div>
+          <h2>Would you choose differently?</h2>
+          <p>A good decision can lose points. A poor one can win. Try the same puzzle with a friend and compare where you stopped buying clues.</p>
+          <dl className="grid gap-4 mt-4">
+            <div><dt>Mathematical Decision Quality Analysis</dt><dd>Compare your choices with the best options available at each step. See how many points you gave up on average, even if you won this round.</dd></div>
+            <div><dt>Parallel Market Replay</dt><dd>What if you’d picked the other market? Replay both sets of trades with the same fees, then compare strategies that pay for their own clues.</dd></div>
+            <div><dt>Reproducible challenges</dt><dd>Send a challenge link to give a friend the same orders, clues and future trades. Your decisions and score stay private.</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h2>Why play?</h2>
+          <p>How do you make a decision under uncertainty? Curious beginners and casual puzzle players can play by instinct. Students, mathematics enthusiasts and anyone curious about quantitative finance can explore the math behind each choice.</p>
+          <details>
+            <summary>The math behind the puzzle</summary>
+            <dl className="grid gap-4">
+              <div><dt>Bayesian reasoning</dt><dd>How should a new clue change your belief about which market has informed customers?</dd></div>
+              <div><dt>Expected value</dt><dd>What would each choice earn on average over many rounds with the same evidence?</dd></div>
+              <div><dt>Value of information</dt><dd>How much could you gain by seeing one more result before deciding? Compare that gain with the fee.</dd></div>
+              <div><dt>Adverse selection</dt><dd>Customers who know more than you can choose when to trade at your expense.</dd></div>
+              <div><dt>Counterfactual reasoning</dt><dd>Change your pick while keeping the world fixed. What would have happened?</dd></div>
+            </dl>
+          </details>
+          <details>
+            <summary>How the experiment works</summary>
+            <p>A fair coin assigns the two market types. In one, customers buy or sell at random. In the other, each customer has a 40% chance of knowing the final value and trading on it. The rest trade at random.</p>
+            <p>Each contract independently ends at 90 or 110 with equal probability. You buy at 98 and sell at 102. Both markets’ trades are fixed before you act. Buying evidence changes what you know.</p>
+            {/* Add methodology and repository links here once their public destinations are verified. */}
+          </details>
+          <p className="scope-note">This controlled simulation uses fictional markets. It does not model live trading or offer investment advice.</p>
+        </div>
+      </div>
+    </section>
   )
 }
 

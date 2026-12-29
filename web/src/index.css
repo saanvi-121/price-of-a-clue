@@ -351,3 +351,23 @@ button.wax, button.wax:enabled:hover { padding: 0; width: 100%; position: relati
   .replay-pair strong, .ledger strong, .chart-row strong { font-size: 14px; }
   .replay-pair p { font-size: 14px; }
 }
+
+/* Landing page reading order and disclosure spacing */
+.hero .tagline { font: clamp(26px, 2.5vw, 40px)/1.15 var(--display); color: var(--ink); text-wrap: balance; }
+.hero .intro { max-width: 41ch; margin-top: var(--md); }
+.hero .scope-note, .experiment .scope-note { font-size: 15px; color: var(--quiet); margin-top: var(--md); }
+.hero .learn { color: var(--metal); margin-top: var(--xs); }
+.experiment-intro, .experiment-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.experiment-intro { margin-bottom: var(--xl); align-items: center; }
+.experiment-intro .kicker { margin-bottom: 12px; }
+.experiment-notes { margin-top: var(--xl); padding-top: var(--xl); border-top: 1px solid var(--line); }
+.experiment details { border-bottom: 1px solid var(--line); }
+.experiment details:first-of-type { margin-top: var(--md); border-top: 1px solid var(--line); }
+.experiment details[open] { padding-bottom: var(--md); }
+.experiment details p + p { margin-top: var(--md); }
+#experiment:focus-visible { outline: 3px solid var(--focus); }
+@media (max-width: 740px) {
+  .hero .intro { margin: 12px auto 0; }
+  .hero .scope-note { margin-top: 6px; }
+  .experiment-intro, .experiment-notes { grid-template-columns: 1fr; gap: var(--md); }
+}

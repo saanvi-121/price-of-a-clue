@@ -1,10 +1,16 @@
 # The Price of a Clue · D04
 
-**Approved identity** · [Play the React build](http://127.0.0.1:4192/) · [Open the seed 26 challenge](http://127.0.0.1:4192/?v=1&level=second_clue&seed=26)
+**Approved identity** · [Play the React build](http://127.0.0.1:4196/) · [Open the seed 26 challenge](http://127.0.0.1:4196/?v=1&level=second_clue&seed=26)
 
 D01 was approved with two changes. Use dark botanical leather throughout the interface and make its fine grain perceptible. No theme toggle or system preference switches the palette. Ivory is reserved for physical objects, evidence sheets and the dealer’s worked example.
 
-Use `npm --prefix web run build` followed by `npm --prefix web run preview -- --host 127.0.0.1 --port 4192 --strictPort` to serve the built app locally. The React application uses fresh rounds, existing challenge links and browser-local progress. The isolated study on port 4190 remains a separate design reference.
+Use `npm --prefix web run build` followed by `npm --prefix web run preview -- --host 127.0.0.1 --port 4196 --strictPort` to serve the built app locally. The React application uses fresh rounds, existing challenge links and browser-local progress. The isolated study on port 4190 remains a separate design reference.
+
+## RC2 landing-page communication
+
+The original cover, typography, artwork and chapter index remain in place. Play with clues and Start practice are still direct actions. Learn about the experiment moves keyboard focus to the premise without drawing a seed or recording progress. From there, read the four stages, compare a good choice with a lucky outcome, or expand the math and simulation assumptions. Future verified methodology and source links belong in the assumptions disclosure. No placeholder links are displayed.
+
+The D04 captures below show the earlier copy. Local review captures of RC2 are saved separately under `screens/rc2-*.png` and excluded from the release. The existing asset manifest and licensing remain unchanged.
 
 ## Production review
 
@@ -138,4 +144,4 @@ The deployed-format font files and all three OFL notices match the design origin
 
 [Desktop cover](screens/d04/home-1440.png) · [Mobile arena](screens/d04/arena-375.png) · [Short landscape envelope](screens/d04/sealed-568.png) · [Mobile review](screens/d04/results-375.png) · [Desktop replay](screens/d04/parallel-1440.png)
 
-All 761 tests, Python verification, lint and build passed. See [PROGRESS.md](../../PROGRESS.md) for the integrity checks. Physical phones, real screen readers, listening comfort and human playtesting remain pending. T19 and T21 have not started.
+All 761 tests, Python verification, lint and build passed. See [PROGRESS.md](../../PROGRESS.md) for the integrity checks. Physical phones, real screen readers, listening comfort and human playtesting remain pending. T19 passed locally. T20 and T21 have not started.
