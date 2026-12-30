@@ -1,6 +1,6 @@
 # Progress
 
-T01–T20 and D01–D04 are technically complete. The [production game](https://price-of-a-clue.vercel.app/) passed signed-out browser checks. Second-device, actual screen-reader and volunteer checks remain pending. T21 has not started.
+T01–T20 and D01–D04 are technically complete. The [production game](https://price-of-a-clue.vercel.app/) passed signed-out browser checks. Second-device, actual screen-reader and volunteer checks remain pending. T21 passed locally and awaits owner review. T22 research preparation is complete. Human results remain pending. T23 documentation and benchmark verification passed locally. The demonstration recording is pending. The T24 candidate passed local checks. Publication awaits approval and production verification. The live app remains at T20.
 
 | Task | Day | Result | Technical | Evidence or blocker | Owner check |
 |---|---|---|---|---|---|
@@ -24,10 +24,10 @@ T01–T20 and D01–D04 are technically complete. The [production game](https://
 | T18 | 29 Dec | Fix the biggest problem first | Passed | Reproduced and fixed unintended purchases and commitment on double tap. 751 tests and page 22 browser checks passed | Pending |
 | T19 | 29 Dec | [Clean release candidate](docs/RELEASE.md) | Passed locally | t19-rc2 · t19-rc1 and d7798f2 retained | RC2 approved |
 | T20 | 29 Dec | [Check the published game](https://price-of-a-clue.vercel.app/) | Passed in Chrome | Initial deployment bfb0a91 · 156 screen checks · seed 26 reproduced | Open the invitation on a physical phone |
-| T21 | 30 Dec | Build the research sandbox | Pending | - | Pending |
-| T22 | 30 Dec | Run the small research exercise | Pending | - | Pending |
-| T23 | 31 Dec | Document and reproduce the result | Pending | - | Pending |
-| T24 | 1 Jan | Finish the portfolio release | Pending | - | Pending |
+| T21 | 30 Dec | [Research Laboratory](docs/gallery/README.md#research-laboratory) | Passed locally | 778 tests · 7 cases · 1,375 settings · six preview sizes | Compare second fees 1 and 2 after a loss |
+| T22 | 30 Dec | [Small research exercise](docs/RESEARCH.md) | Protocol ready | Local rehearsal passed · human results pending | Invite willing classmates and obtain consent |
+| T23 | 31 Dec | [Document and reproduce the result](docs/RESEARCH-NOTE.md) | Passed locally | 778 tests · 1,000,000 paired rounds · all 1,375 settings | [Record seed 26](docs/DEMO.md) and explain the posterior unaided |
+| T24 | 1 Jan | [Portfolio release](docs/RELEASE.md) | Local candidate passed | Public deployment and signed-out checks pending | Review and approve the candidate |
 
 ## Design review
 
@@ -255,3 +255,35 @@ Record actual commands, results, local commit IDs, the next task and any open ch
 - [Seed 26](https://price-of-a-clue.vercel.app/?v=1&level=second_clue&seed=26) reproduced −3 in A and +57 in B with 3 points in fees in both markets and 0.00 expected points forgone after one clue and A.
 - Rechecked 763 tests in 18 files, five Python groups, ESLint and the production build. All passed. No application or model changes.
 - Pending owner check. Open the challenge in a private window on a second physical device, buy once and choose A. Native sharing, listening comfort, volunteer playtesting and actual screen-reader validation remain unverified.
+
+
+### T21 · Local Research Laboratory
+
+- Confirmed the T20 baseline at `ca5d43315e946da4a55f221e1024286d7bdf3704`. No push or deployment. Open the [local production preview](http://127.0.0.1:4211/#lab) via the landing page or chapter drawer. The laboratory is separate from the four scored chapters.
+- Added bounded integer controls, the three compatible two-clue presets, reset, optional prediction, tied best answers, signed comparison bars, a return table, conditional recommendations and expandable math. The lab uses the existing decision engine without a world or stored score. No dependencies, fixtures, game rules or challenge formats changed.
+- Updated the obsolete inactive-laboratory assertion while retaining the chapter checks. `npm --prefix web test` passed 778 tests in 20 files (763 existing and 15 new). Tested all four policies across 1,375 settings against independent formulas, plus the seven saved Python cases and their branch actions. `python3 -B tools/verify.py --web` passed five groups. ESLint, production build and diff checks passed.
+- Local Chrome preview checked prediction, defaults, The Unlock, math disclosure, reset and slider keyboard input at 320×568, 375×812, 568×320, 768×1024, 1024×768 and 1440×960. No overflow, unnamed controls or browser errors flagged. All four chapters reached settlement. Visiting the lab during a paid seed 26 invitation and after settlement preserved the URL, saved record, −3 vs +57 with equal 3-point fees and 0.00 forgone. [Preview captures](docs/gallery/README.md#research-laboratory).
+- Manual review pending. At 10 trades compare second prices 1 and 2 after a loss. At 15 trades and prices 6 and 2, check the three-way tie. Physical-device, real screen-reader and volunteer checks remain pending.
+
+
+### T22 · Research preparation
+
+- Confirmed local T21 with 778 passing tests in 20 files, five Python reference groups, lint and production build. The application, tests and reference files matched their pre-T22 checksums.
+- Prepared a [facilitator protocol](docs/RESEARCH.md), blank private observation sheet and descriptive analysis template. Both templates are Git-ignored outside the web root. Record unique volunteers separately from attempts. Split second offers actually seen after a dealer win or loss, and account for missing responses, prior feedback, assistance and replays.
+- **Technical rehearsal only.** Isolated Chrome opened all four protocol links on port 4211. Verified the first-clue win on seed 26 and loss on seed 0, both second offers, the seed 26 comparison, The Short Round and prediction before reveal for both laboratory presets. These checks are excluded from human counts.
+- **Human results pending.** No completed volunteer records were supplied. No participation, behavior, comprehension or learning estimates are reported. The owner will invite willing classmates, obtain permission and keep individual notes private. No application changes, commit, push or deployment.
+
+### T23 · Research record and reproduction
+
+- Updated the [README](README.md) with the architecture, live game and local laboratory. Added a [technical note](docs/RESEARCH-NOTE.md), [raw benchmark output](docs/benchmark.txt) and [one-minute script](docs/DEMO.md). Checked the relative links and anchors, all nine original screenshot files, the live game and invitation, local setup links and three research citations.
+- **Exact model.** Adaptive expected net is +1.20 in One More Clue. In The Unlock, one clue gives −0.20 and both give −0.24. Buying the second only after a loss gives +0.16. Verified the seven laboratory table rows against the fixtures.
+- **Simulation.** Ran `python3 reference/clue_benchmark.py --rounds 1000000 --seed 241226` once with Python 3.14.6, 10 trades and fees 3 and 1. The adaptive mean was +1.1401, a difference of −0.0599 from theory, with an approximate 95% interval of [+1.0690, +1.2112]. Paired gains averaged +0.2066 over one and +0.4000 over both. Checked all six reported means, intervals and differences against the run.
+- **Technical checks.** A clean source copy using existing dependencies passed the documented dev start, 778 tests in 20 files, five Python verification groups including 1,375 settings, ESLint and production build. No fresh dependency installation was attempted. Fresh Chrome checks reproduced the live seed 26 result with one clue and choice A (−3 versus +57, fees 3 each, 0.00 forgone) and the local default and Unlock comparisons. Application, tests and reference files are unchanged.
+- **Pending.** Record the seed 26 demonstration and explain why a win shifts the probability from 50% to 62.5% without reading the screen. Volunteer observations, physical-device and actual screen-reader validation remain pending. Private worksheets remain excluded. No push or deployment.
+
+### T24 · Local portfolio candidate
+
+- Confirmed T23. Based the candidate on public main at `cab6c1ba278d2e4a859f48ed7b33da4db2dffb8d`, retaining all three subsequent file deletions since the original local checkout. All 24 production files matched a separate build of that public revision.
+- Clean worktree using existing dependencies. All 778 tests, five Python groups, seven laboratory fixtures, 1,375 combinations, ESLint and production build passed. The million-round rerun matched the recorded output byte for byte.
+- Chrome verified six lab sizes, keyboard disclosure, both key presets, practice, four chapters, sharing fallback, progress after reload, replay and seed 26. Nine distinct documentation images rendered locally. See [release evidence](docs/RELEASE.md).
+- Prepared résumé and interview notes outside the publication tree. No push or deployment. Awaiting approval, signed-out GitHub rendering and Vercel verification. Volunteer playtesting, physical-device testing, actual screen-reader testing and demonstration recording remain pending.

@@ -6,12 +6,13 @@ import { levelOrder, levels, type Level } from '../engine/levels'
 import { LevelBrief } from './LevelBrief'
 
 type LandingProps = {
+  onLab: () => void
   progress: Progress
   onStart: () => void
   onPlay: (level: Level, seed?: number) => void
 }
 
-export function Landing({ onStart, onPlay, progress }: LandingProps) {
+export function Landing({ onLab, onStart, onPlay, progress }: LandingProps) {
   return (
     <main>
       <section className="hero">
@@ -51,6 +52,14 @@ export function Landing({ onStart, onPlay, progress }: LandingProps) {
         </ol>
       </section>
       <Experiment />
+      <section className="rules lab-entry">
+        <div>
+          <small className="kicker">Independent study · Unscored</small>
+          <h2>Research Laboratory</h2>
+          <p>Change the trade count and clue prices. Can you predict which strategy earns the most on average?</p>
+        </div>
+        <button className="secondary" onClick={onLab}>Open laboratory</button>
+      </section>
       <ProgressPanel progress={progress} />
       {import.meta.env.DEV && (
         <details>

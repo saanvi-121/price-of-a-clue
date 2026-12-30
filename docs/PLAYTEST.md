@@ -1,5 +1,7 @@
 # First playtest · facilitator guide
 
+For the later information-purchasing exercise, use the [T22 protocol](RESEARCH.md) and its separate private worksheet. This T17 guide focuses on first-use usability.
+
 **Goal** — Can a new player reach a market decision without help? Invite three volunteers individually. Allow about 5–10 minutes each. The game is untimed. Keep this guide and your notes out of the player's view.
 
 ## Set up

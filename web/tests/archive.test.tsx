@@ -22,7 +22,7 @@ afterEach(() => {
   localStorage.removeItem('price-of-a-clue.progress')
 })
 
-it('opens the four numbered chapters and leaves the laboratory inactive', () => {
+it('opens the four numbered chapters and lists the laboratory separately', () => {
   openApp()
   expect(screen.queryByRole('button', { name: /theme/i })).toBeNull()
   click('Chapters')
@@ -31,9 +31,9 @@ it('opens the four numbered chapters and leaves the laboratory inactive', () => 
   const chapters = within(menu.getByRole('navigation'))
   expect(chapters.getAllByRole('button').map(b => b.textContent)).toEqual([
     'Title page', 'Prologue: The Dealer',
-    'I. First Look', 'II. The Short Round', 'III. One More Clue', 'IV. The Unlock', 'Progress records',
+    'I. First Look', 'II. The Short Round', 'III. One More Clue', 'IV. The Unlock', 'Progress records', 'Research Laboratory',
   ])
-  expect(menu.queryByRole('button', { name: /Laboratory/ })).toBeNull()
+  expect(menu.getByRole('button', { name: 'Research Laboratory' })).toBeTruthy()
   expect(menu.queryByRole('link', { name: /Laboratory/ })).toBeNull()
   click('IV. The Unlock')
   expect(screen.queryByRole('dialog')).toBeNull()

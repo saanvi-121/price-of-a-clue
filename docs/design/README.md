@@ -15,7 +15,7 @@ The D04 captures below show the earlier copy. Local RC2 review captures stay und
 ## Production review
 
 1. Check the cover, then use **Start practice**. Complete a round. Open **Progress** to check that the practice score is separate from first attempts.
-2. Open **Chapters**. Inspect the four chapters and dismiss with Escape. The Research Laboratory remains a text notice until T21.
+2. Open **Chapters**. Inspect the four chapters and dismiss with Escape. In the local T21 build, open Research Laboratory below Progress records.
 3. Follow the seed 26 link. Open **All 1,000 orders**. Tap the first clue twice quickly. Break the seal with Enter or choose Skip reveal. One ivory result should appear with 3 points paid. Return to the round. Progress can open and close without discarding the evidence.
 4. Choose A and compare the markets. Four wins and six losses give zero gross points. Look for −3 net, +57 in B with the same fee and 0.00 expected points forgone.
 5. Replay and buy both clues. Check the 4-point total. Repeat on a narrow phone with the operating system in light mode.
@@ -145,3 +145,14 @@ The deployed-format font files and all three OFL notices match the design origin
 [Desktop cover](screens/d04/home-1440.png) · [Mobile arena](screens/d04/arena-375.png) · [Short landscape envelope](screens/d04/sealed-568.png) · [Mobile review](screens/d04/results-375.png) · [Desktop replay](screens/d04/parallel-1440.png)
 
 All 761 tests, Python verification, lint and build passed. See [PROGRESS.md](../../PROGRESS.md) for the integrity checks. Physical phones, real screen readers, listening comfort and human playtesting remain pending. T19 passed locally. T20 and T21 have not started.
+
+
+## T21 · Research Laboratory
+
+[Desktop comparison](../gallery/lab-1440.png) · [Mobile Unlock](../gallery/lab-unlock-375.png) · [Local preview](http://127.0.0.1:4211/#lab)
+
+The landing page offers an unscored study after the experiment explanation. The drawer keeps the four Roman-numbered chapters intact. Selecting the laboratory from a round hides that round while keeping its state mounted. Return to round restores it. Opening a v1 challenge directly still starts unplayed. The lab has no seed, history store or custom share format.
+
+The existing leather, brass rules, serif headings and monospaced figures continue into a parameter column and a prediction or results panel. Below 811 px the columns stack. Native sliders, a chapter selector and labelled radio buttons support keyboard use. Reveal focuses the return heading. Adjusting a setting hides stale results. Best and tied rows have explicit labels. Bars share a zero baseline and a common scale within each experiment. The numerical table supplies the same information without colour or graphics.
+
+Read the conditional recommendations only if the first clue is bought. Show the math expands the assumptions and exact formulas. See the [model notes](../../README.md#research-laboratory). The captures are genuine local production builds, outside the MIT grant as described in the [license scope](../../LICENSE-SCOPE.md). No deployment or new assets in the game.

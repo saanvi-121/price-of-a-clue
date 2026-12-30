@@ -1,8 +1,9 @@
-import { useEffect, useReducer, useState } from 'react'
+import { useEffect, useReducer, useRef, useState } from 'react'
 import type { Level, Market } from './engine/world'
 import { playerView } from './game/playerView'
 import { commit, newPractice, replay, type PracticeRound } from './game/practice'
 import { SoundProvider } from './ui/Sound'
+import { Laboratory } from './ui/Laboratory'
 import { ArchiveNav } from './ui/ArchiveNav'
 import { Landing, Practice } from './ui/Screens'
 import { MarketChoice, PracticeSummary } from './ui/PracticeRound'
@@ -42,11 +43,40 @@ export default function App() {
     return startRound(challenge.level, challenge.seed)
   })
 
-  function play(level: Level, seed = crypto.getRandomValues(new Uint32Array(1))[0]) {
+  const [lab, setLab] = useState(() => !window.location.search && window.location.hash === '#lab')
+  useEffect(() => {
+    function syncLab() {
+      if (!window.location.search) setLab(window.location.hash === '#lab')
+    }
+    window.addEventListener('hashchange', syncLab)
+    return () => window.removeEventListener('hashchange', syncLab)
+  }, [])
+
+  const game = useRef<HTMLDivElement>(null)
+  const wasInLab = useRef(false)
+  useEffect(() => {
+    if (wasInLab.current && !lab) game.current?.querySelector<HTMLElement>('[tabindex="-1"]')?.focus()
+    wasInLab.current = lab
+  }, [lab])
+
+  function showLab(open: boolean) {
+    // Leave v1 invitations intact, including when suspending a paid round.
+    if (!window.location.search && (open || window.location.hash === '#lab')) {
+      window.history.replaceState(null, '', open ? '/#lab' : '/')
+    }
+    setLab(open)
+  }
+
+  function play(level: Level, seed?: number) {
+    if (lab && mainRound && mainRound !== 'invalid' && mainRound.world.level === level) {
+      showLab(false)
+      return
+    }
+    showLab(false)
     leaveChallenge()
     setRound(null)
     setPracticing(false)
-    setMainRound(startRound(level, seed))
+    setMainRound(startRound(level, seed ?? crypto.getRandomValues(new Uint32Array(1))[0]))
   }
 
   const [practicing, setPracticing] = useState(false)
@@ -58,6 +88,7 @@ export default function App() {
   }, [progress, round])
 
   function home() {
+    showLab(false)
     leaveChallenge()
     setMainRound(null)
     setRound(null)
@@ -69,6 +100,7 @@ export default function App() {
   }
 
   function practice() {
+    if (lab && practicing) return showLab(false)
     home()
     setPracticing(true)
   }
@@ -86,7 +118,7 @@ export default function App() {
   } else if (mainRound) {
     screen = <MainRound progress={progress} key={mainRound.world.level} initial={mainRound} onPlay={play} onHome={home} />
   } else if (!practicing) {
-    screen = <Landing progress={progress} onStart={practice} onPlay={play} />
+    screen = <Landing onLab={() => showLab(true)} progress={progress} onStart={practice} onPlay={play} />
   } else {
     screen = (
       <main className="practice">
@@ -111,8 +143,9 @@ export default function App() {
 
   return (
     <SoundProvider>
-      <ArchiveNav current={current} progress={progress} onHome={home} onPlay={play} onStart={practice} />
-      {screen}
+      <ArchiveNav current={lab ? 'lab' : current} onLab={() => showLab(true)} progress={progress} onHome={home} onPlay={play} onStart={practice} />
+      <div ref={game} hidden={lab}>{lab && current === 'home' ? null : screen}</div>
+      {lab && <Laboratory onReturn={() => showLab(false)} resume={!!mainRound || practicing} />}
     </SoundProvider>
   )
 }

@@ -6,14 +6,15 @@ import type { Progress } from '../lib/progress'
 import { ProgressPanel } from './ProgressPanel'
 
 type Props = {
-  current: Level | 'practice' | 'home' | 'invalid'
+  onLab: () => void
+  current: Level | 'lab' | 'practice' | 'home' | 'invalid'
   progress: Progress
   onHome: () => void
   onStart: () => void
   onPlay: (level: Level) => void
 }
 
-export function ArchiveNav({ current, progress, onHome, onStart, onPlay }: Props) {
+export function ArchiveNav({ current, progress, onLab, onHome, onStart, onPlay }: Props) {
   const cue = useCue()
   const dialog = useRef<HTMLDialogElement>(null)
   const [panel, setPanel] = useState<'chapters' | 'records' | 'sound' | null>(null)
@@ -40,6 +41,7 @@ export function ArchiveNav({ current, progress, onHome, onStart, onPlay }: Props
     if (destination === current) return
     if (destination === 'home') onHome()
     else if (destination === 'practice') onStart()
+    else if (destination === 'lab') onLab()
     else if (destination !== 'invalid') onPlay(destination)
   }
 
@@ -84,7 +86,7 @@ export function ArchiveNav({ current, progress, onHome, onStart, onPlay }: Props
               </button>
             ))}
             <button onClick={() => open('records')}>Progress records</button>
-            <p>Research Laboratory · Coming later</p>
+            <button aria-current={current === 'lab' ? 'page' : undefined} onClick={() => go('lab')}>Research Laboratory</button>
           </nav>
         )}
       </dialog>

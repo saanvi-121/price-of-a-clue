@@ -1,6 +1,28 @@
-# The Price of a Clue · T20 production release
+# The Price of a Clue · Release record
 
 [Play the game](https://price-of-a-clue.vercel.app/) · [Seed 26](https://price-of-a-clue.vercel.app/?v=1&level=second_clue&seed=26) · [GitHub](https://github.com/saanvi-121/price-of-a-clue)
+
+## T24 · Candidate awaiting approval
+
+The [public game](https://price-of-a-clue.vercel.app/) serves the T20 application. The candidate adds the [local laboratory](../README.md#research-laboratory), [research note](RESEARCH-NOTE.md), [benchmark output](benchmark.txt), [research protocol](RESEARCH.md), [gallery](gallery/README.md) and [demo script](DEMO.md). Publication and public verification are pending.
+
+The public parent is `cab6c1ba278d2e4a859f48ed7b33da4db2dffb8d`. Its web tree matches T20. A fresh build of that parent matched all 24 production files byte for byte. The candidate preserves the public history and the removal of three setup files. The generator, decision engine, settlement, audit, replay, reference fixtures, dependency lockfile and runtime assets are unchanged.
+
+### Local verification
+
+- Follow the [reproduction commands](../README.md#reproduce-the-checks). A clean worktree with existing dependencies passed 778 tests in 20 files, ESLint and a production build. No new installation. Python checked 24 decision states, 486 paths, seven saved lab cases, 1,375 parameter settings, 23 browser rounds, seed 26 and fixture parity.
+- The documented million-round Python rerun matched the saved bytes. The exact adaptive expectation is +1.20 and the synthetic mean is +1.1401. This benchmark covers One More Clue. The Unlock’s +0.16 is analytic.
+- Chrome checked 320×568, 375×812, 568×320, 768×1024, 1024×768 and 1440×960. Default and Unlock returns matched the tables. Space opened the math explanation at all six sizes. A raw Enter event alone did not activate it. A complete Enter key event did. No layout overflow, unnamed controls, console errors or failed HTTP responses were flagged.
+- Practice and four chapters reached settlement. Verified separate invitation and result fields, the copy fallback, replay, unplayed reopening and progress persistence after reload. A lab visit preserved the paid challenge and grade. Seed 26 after one clue gave −3 in A and +57 in B with 3 points charged in each and 0.00 expected points forgone.
+- Nine distinct README and gallery screenshots decoded with nonzero dimensions and alt text in local Chrome. All existing third-party notices, font licenses and media exclusions remain in effect.
+
+### Publication and handoff
+
+Recheck the public parent before a normal fast-forward of only the reviewed candidate to main. Stop if it changed. Check the existing Hobby project’s source commit, build settings and production alias. Compare hosted files to the candidate build. In a fresh signed-out browser verify the GitHub README and gallery, the lab at the production site’s `/#lab` route, both presets, keyboard math explanations, mobile layouts and the original seed 26 invitation. Record the source SHA and public checks before marking the lab live. Keep the public parent as the recovery baseline.
+
+**Outstanding human validation.** Volunteer playtesting, a physical device, an actual screen reader and recording the demonstration are pending. For a future revision, preserve v1 challenge semantics and rerun the independent checks before changing any assumptions.
+
+## T20 · Production history
 
 The initial production deployment used [`bfb0a91bee74a30f28e1fa05f22baf81da71e8fb`](https://github.com/saanvi-121/price-of-a-clue/commit/bfb0a91bee74a30f28e1fa05f22baf81da71e8fb) from `main` (local tag `t20-rc1`). The application tree is `b41509c6285f09bcef6be83779f3a5c744a2b9da`. The documentation update leaves that tree unchanged.
 

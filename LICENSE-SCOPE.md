@@ -10,7 +10,7 @@ The project MIT license excludes artwork, the logo and seal, textures, screensho
 |---|---|
 | Geometric seal, engraved corners, paper grain and leather | Project SVG drawings and procedural textures in [design art](docs/design/art) and [production art](web/public/art). The seal serves as the logo. |
 | Market cards, folder and envelope | D01 images generated with OpenAI image generation. Production WebP exports include the small letter and large reveal envelope. |
-| Screenshots and design studies | Local captures and study material in [design screens](docs/design/screens) and the [gallery](docs/gallery). The README and gallery use D04 and RC2 production builds. Captures include the underlying artwork and typography. |
+| Screenshots and design studies | Local captures and study material in [design screens](docs/design/screens) and the [gallery](docs/gallery). The README and gallery use D04 and RC2 production builds and the T21 local production preview for the laboratory. Captures include the underlying artwork and typography. |
 | Piano and effects | OpenAI Sound outputs generated for D03. The [audio directory](web/public/audio) contains the piano export and edited paper, page, wax and chime effects. |
 
 No separate reuse license for this media is granted here. Check applicable terms and obtain permission where required before reusing or redistributing it. These credits make no claim of exclusive ownership, copyrightability or clearance of third-party rights. Any rights available independently of this license remain unaffected. See the [design record](docs/design/README.md#asset-manifest) for more detail.

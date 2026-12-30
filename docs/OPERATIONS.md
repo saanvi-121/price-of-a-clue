@@ -2,7 +2,7 @@
 
 ## Boundaries
 
-Open the folder containing AGENTS.md as the primary project. It is the Git root. web/ is the Vite and Vercel root, created in T02. Work on this computer, in a single checkout. Use the extracted project folder. The text instructions are sufficient for Codex.
+Run the commands below from the Git root containing SPEC.md, reference/ and web/. Use web/ as the Vite and Vercel project root.
 
 ## T01 checks from the project root
 

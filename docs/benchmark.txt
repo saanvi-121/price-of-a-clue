@@ -1,0 +1,37 @@
+
+one_clue    10 trades, fees (3,)
+policy    correct   mean fee   net points   loss chance
+free       50.00%       0.00        0.000      41.074%
+one        60.00%       3.00        1.000      56.606%
+all        60.00%       3.00        1.000      56.606%
+optimal    60.00%       3.00        1.000      56.606%
+
+second_clue    10 trades, fees (3, 1)
+policy    correct   mean fee   net points   loss chance
+free       50.00%       0.00        0.000      41.074%
+one        60.00%       3.00        1.000      56.606%
+all        62.00%       4.00        0.800      55.661%
+optimal    62.00%       3.60        1.200      55.661%
+
+short_round    5 trades, fees (3, 1)
+policy    correct   mean fee   net points   loss chance
+free       50.00%       0.00        0.000      35.786%
+one        60.00%       3.00       -1.000      63.477%
+all        62.00%       4.00       -1.600      62.803%
+optimal    50.00%       0.00        0.000      35.786%
+
+unlock    12 trades, fees (5, 1)
+policy    correct   mean fee   net points   loss chance
+free       50.00%       0.00        0.000      45.875%
+one        60.00%       5.00       -0.200      58.518%
+all        62.00%       6.00       -0.240      57.529%
+optimal    62.00%       5.60        0.160      57.529%
+
+1,000,000 common rounds, seed 241226, 10 trades, fees (3, 1)
+Monte Carlo means with approximate 95% intervals for sampling error
+free                 -0.0593  [-0.1304, +0.0119]
+one                  +0.9335  [+0.8623, +1.0046]
+all                  +0.7401  [+0.6691, +0.8112]
+optimal              +1.1401  [+1.0690, +1.2112]
+optimal minus one    +0.2066  [+0.1516, +0.2617]
+optimal minus all    +0.4000  [+0.3990, +0.4009]

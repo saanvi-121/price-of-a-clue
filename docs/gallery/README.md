@@ -2,7 +2,7 @@
 
 [Return to the project](../../README.md) · [Chapter selection](rc2-home.png) · [Desktop market](arena-1440.png) · [Decision analysis](results-1440.png)
 
-These captures come from local production builds. Screenshots are [outside the project MIT grant](../../LICENSE-SCOPE.md). The cover shows the revised RC2 introduction. The gameplay captures show the D04 review of One More Clue, seed 26.
+These captures come from local production builds. Screenshots are [outside the project MIT grant](../../LICENSE-SCOPE.md). The cover shows the revised RC2 introduction. The gameplay captures show the D04 review of One More Clue, seed 26. The laboratory captures come from the local T21 production preview.
 
 ## The dealer’s choice on mobile
 
@@ -26,4 +26,12 @@ These captures come from local production builds. Screenshots are [outside the p
 
 *Both markets pay the same three points for the evidence the player saw. The strategy table below prices each strategy’s own purchases.*
 
-<!-- Add the research laboratory only after T21, using a verified production capture. -->
+## Research Laboratory
+
+![Desktop laboratory comparing four expected returns with separate decisions for a dealer win and loss](lab-1440.png)
+
+*One More Clue. Buying again only after a loss saves a point on the 40% win branch. That raises the average from +0.80 to +1.20.*
+
+<img src="lab-unlock-375.png" width="320" alt="The Unlock on a 375 pixel viewport with negative fixed purchase returns and a positive 0.16 point adaptive return">
+
+*The Unlock. Paying five points for the first clue only pays off on average if you use the option to buy the second selectively.*
