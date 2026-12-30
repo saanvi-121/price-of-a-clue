@@ -10,7 +10,7 @@ A dealer chooses one of two markets for a whole round. The dealer can pay to lea
 
 When does the right to decide later make information worth buying today? A clue can change a belief without changing the best action. The relevant comparison is the expected improvement in the eventual market choice against the cost of obtaining the evidence.
 
-Page and Siemroth studied [information purchases in experimental asset markets](https://repository.essex.ac.uk/17491/). Here prices and probabilities are fixed so we can isolate the stopping decision. The approach follows the choice between acting now and paying for another observation described in [QuantEcon’s Bayesian treatment of Friedman and Wald](https://python.quantecon.org/wald_friedman_2.html). This exercise has a two-observation limit.
+Page and Siemroth studied [information purchases in experimental asset markets](https://ideas.repec.org/a/eee/gamebe/v101y2017icp354-378.html). Here prices and probabilities are fixed so we can isolate the stopping decision. The approach follows the choice between acting now and paying for another observation described in [QuantEcon’s Bayesian treatment of Friedman and Wald](https://python.quantecon.org/wald_friedman_2.html). This exercise has a two-observation limit.
 
 ## Market model
 

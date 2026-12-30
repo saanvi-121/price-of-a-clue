@@ -2,9 +2,9 @@
 
 [Play the game](https://price-of-a-clue.vercel.app/) · [Seed 26](https://price-of-a-clue.vercel.app/?v=1&level=second_clue&seed=26) · [GitHub](https://github.com/saanvi-121/price-of-a-clue)
 
-## T24 · Candidate awaiting approval
+## T24 · Published portfolio release
 
-The [public game](https://price-of-a-clue.vercel.app/) serves the T20 application. The candidate adds the [local laboratory](../README.md#research-laboratory), [research note](RESEARCH-NOTE.md), [benchmark output](benchmark.txt), [research protocol](RESEARCH.md), [gallery](gallery/README.md) and [demo script](DEMO.md). Publication and public verification are pending.
+The [game](https://price-of-a-clue.vercel.app/) and [Research Laboratory](https://price-of-a-clue.vercel.app/#lab) are live without sign-in. Explore the [research note](RESEARCH-NOTE.md), [benchmark output](benchmark.txt), [research protocol](RESEARCH.md), [gallery](gallery/README.md) and [demo script](DEMO.md).
 
 The public parent is `cab6c1ba278d2e4a859f48ed7b33da4db2dffb8d`. Its web tree matches T20. A fresh build of that parent matched all 24 production files byte for byte. The candidate preserves the public history and the removal of three setup files. The generator, decision engine, settlement, audit, replay, reference fixtures, dependency lockfile and runtime assets are unchanged.
 
@@ -18,7 +18,11 @@ The public parent is `cab6c1ba278d2e4a859f48ed7b33da4db2dffb8d`. Its web tree ma
 
 ### Publication and handoff
 
-Recheck the public parent before a normal fast-forward of only the reviewed candidate to main. Stop if it changed. Check the existing Hobby project’s source commit, build settings and production alias. Compare hosted files to the candidate build. In a fresh signed-out browser verify the GitHub README and gallery, the lab at the production site’s `/#lab` route, both presets, keyboard math explanations, mobile layouts and the original seed 26 invitation. Record the source SHA and public checks before marking the lab live. Keep the public parent as the recovery baseline.
+GitHub main advanced by normal fast-forward to [`5bacda56682e85967220f2ae9845aea31ccc1c23`](https://github.com/saanvi-121/price-of-a-clue/commit/5bacda56682e85967220f2ae9845aea31ccc1c23). Vercel reported a successful deployment for that commit. All 24 public files matched the clean build byte for byte. The application tree is `0a8d175a4a4432e4b5fe926fa03e6ed3af20850f`. The subsequent release record changes documentation only. Keep the public parent as the recovery baseline.
+
+- Fresh signed-out Chrome verified the README, gallery, nine distinct screenshots with alt text, mathematical notation in the research note and the benchmark output.
+- The public laboratory passed prediction, reveal, keyboard math disclosure, reset and price adjustment at all six sizes listed above. In policy order (none, one, both, adaptive), the default returned 0.00, +1.00, +0.80 and +1.20. The Unlock returned 0.00, −0.20, −0.24 and +0.16.
+- The live game passed practice, all four chapters, clue reveal, invitation and result separation, copy fallback, fresh reopening, saved progress and replay. [Seed 26](https://price-of-a-clue.vercel.app/?v=1&level=second_clue&seed=26) reproduced −3 in A and +57 in B after identical fees of 3, with 0.00 expected points forgone for buying once and choosing A. The lab preserved the paid round and subsequent review. No missing assets or console errors were observed.
 
 **Outstanding human validation.** Volunteer playtesting, a physical device, an actual screen reader and recording the demonstration are pending. For a future revision, preserve v1 challenge semantics and rerun the independent checks before changing any assumptions.
 

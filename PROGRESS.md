@@ -1,6 +1,6 @@
 # Progress
 
-T01–T20 and D01–D04 are technically complete. The [production game](https://price-of-a-clue.vercel.app/) passed signed-out browser checks. Second-device, actual screen-reader and volunteer checks remain pending. T21 passed locally and awaits owner review. T22 research preparation is complete. Human results remain pending. T23 documentation and benchmark verification passed locally. The demonstration recording is pending. The T24 candidate passed local checks. Publication awaits approval and production verification. The live app remains at T20.
+T01–T24 and D01–D04 are technically complete. The [game](https://price-of-a-clue.vercel.app/) and [Research Laboratory](https://price-of-a-clue.vercel.app/#lab) passed signed-out production checks. Volunteer playtesting, physical-device testing, actual screen-reader testing and demonstration recording remain pending.
 
 | Task | Day | Result | Technical | Evidence or blocker | Owner check |
 |---|---|---|---|---|---|
@@ -27,7 +27,7 @@ T01–T20 and D01–D04 are technically complete. The [production game](https://
 | T21 | 30 Dec | [Research Laboratory](docs/gallery/README.md#research-laboratory) | Passed locally | 778 tests · 7 cases · 1,375 settings · six preview sizes | Compare second fees 1 and 2 after a loss |
 | T22 | 30 Dec | [Small research exercise](docs/RESEARCH.md) | Protocol ready | Local rehearsal passed · human results pending | Invite willing classmates and obtain consent |
 | T23 | 31 Dec | [Document and reproduce the result](docs/RESEARCH-NOTE.md) | Passed locally | 778 tests · 1,000,000 paired rounds · all 1,375 settings | [Record seed 26](docs/DEMO.md) and explain the posterior unaided |
-| T24 | 1 Jan | [Portfolio release](docs/RELEASE.md) | Local candidate passed | Public deployment and signed-out checks pending | Review and approve the candidate |
+| T24 | 1 Jan | [Portfolio release](docs/RELEASE.md) | Technically complete | 5bacda5 · 24 production files matched · nine public screenshots | Record the demo and complete human checks |
 
 ## Design review
 
@@ -281,9 +281,11 @@ Record actual commands, results, local commit IDs, the next task and any open ch
 - **Technical checks.** A clean source copy using existing dependencies passed the documented dev start, 778 tests in 20 files, five Python verification groups including 1,375 settings, ESLint and production build. No fresh dependency installation was attempted. Fresh Chrome checks reproduced the live seed 26 result with one clue and choice A (−3 versus +57, fees 3 each, 0.00 forgone) and the local default and Unlock comparisons. Application, tests and reference files are unchanged.
 - **Pending.** Record the seed 26 demonstration and explain why a win shifts the probability from 50% to 62.5% without reading the screen. Volunteer observations, physical-device and actual screen-reader validation remain pending. Private worksheets remain excluded. No push or deployment.
 
-### T24 · Local portfolio candidate
+### T24 · Published portfolio release
 
 - Confirmed T23. Based the candidate on public main at `cab6c1ba278d2e4a859f48ed7b33da4db2dffb8d`, retaining all three subsequent file deletions since the original local checkout. All 24 production files matched a separate build of that public revision.
 - Clean worktree using existing dependencies. All 778 tests, five Python groups, seven laboratory fixtures, 1,375 combinations, ESLint and production build passed. The million-round rerun matched the recorded output byte for byte.
 - Chrome verified six lab sizes, keyboard disclosure, both key presets, practice, four chapters, sharing fallback, progress after reload, replay and seed 26. Nine distinct documentation images rendered locally. See [release evidence](docs/RELEASE.md).
-- Prepared résumé and interview notes outside the publication tree. No push or deployment. Awaiting approval, signed-out GitHub rendering and Vercel verification. Volunteer playtesting, physical-device testing, actual screen-reader testing and demonstration recording remain pending.
+- Published [`5bacda56682e85967220f2ae9845aea31ccc1c23`](https://github.com/saanvi-121/price-of-a-clue/commit/5bacda56682e85967220f2ae9845aea31ccc1c23) by normal fast-forward from `cab6c1b`. Vercel reported success. All 24 public files matched the approved build. GitHub rendered all nine distinct screenshots and the research note without sign-in.
+- Signed-out Chrome verified both lab presets at six viewport sizes, keyboard math disclosure, practice, all four chapters, sharing fallback, saved progress and replay. [Seed 26](https://price-of-a-clue.vercel.app/?v=1&level=second_clue&seed=26) returned −3 in A and +57 in B with equal fees of 3 and 0.00 expected points forgone.
+- Résumé and interview notes remain outside the publication tree. **Pending human checks** include volunteer playtesting, a physical device, an actual screen reader and recording the [demonstration](docs/DEMO.md). No participant results are claimed.

@@ -10,7 +10,7 @@ Choose a market now, or buy a clue first. After the round, compare what you coul
 
 **Research question.** Can the option to buy a second clue make the first one worth buying? In The Unlock, committing to one clue loses 0.20 points on average and committing to both loses 0.24. Waiting to see the first result before spending again earns **+0.16**. The distinction matters because better information can leave the decision unchanged.
 
-**Release status.** [Play practice and all four chapters](https://price-of-a-clue.vercel.app/). The [Research Laboratory](#research-laboratory) is verified in the local release candidate. Public deployment is pending. See the [release checks](docs/RELEASE.md).
+**Now live.** Play practice or any of the four scored chapters, then [open the Research Laboratory](https://price-of-a-clue.vercel.app/#lab) to compare strategies without affecting your scores. No sign-in required. See the [verified release](docs/RELEASE.md).
 
 ![The dark green chapter cover with two illustrated market cards, a practice option and the four chapters](docs/gallery/rc2-home.png)
 
@@ -73,7 +73,7 @@ With $n$ trades left, A is worth $2n(2p-1)$ expected points and B is worth the o
 
 </details>
 
-[Open the local laboratory](http://127.0.0.1:5173/#lab) after setup, or select Research Laboratory in Chapters.
+[Try the laboratory online](https://price-of-a-clue.vercel.app/#lab) or choose Research Laboratory in Chapters. After [local setup](#run-locally), the same experiment is available at `/#lab`.
 
 Choose 1–25 future trades, a first price of 0–10 and a second price of 0–4, all integers. The three two-clue chapters provide presets. First Look offers only one clue. Predict the highest average net return or reveal the comparison directly. All tied best answers count. Editing a parameter clears the prediction and results. Reset restores 10 trades and prices of 3 and 1.
 

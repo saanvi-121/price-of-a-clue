@@ -11,7 +11,7 @@
 
 ## Before the session
 
-Invite willing classmates individually. Allow roughly 10–15 minutes without a cutoff. Use the local T21 preview on the serving computer. The public T20 game lacks the laboratory. If needed, run `npm --prefix web run build` and then `npm --prefix web run preview -- --host 127.0.0.1 --port 4211 --strictPort`.
+Invite willing classmates individually. Allow roughly 10–15 minutes without a cutoff. Use the public links below in a fresh guest session. To run locally, follow the [setup instructions](../README.md#run-locally) and use the local origin with the same query strings and lab fragment.
 
 Use one fresh guest browser session per person. Keep this guide, the README and notes out of view. Ask before taking notes.
 
@@ -21,10 +21,10 @@ If they decline, record nothing. Use one arbitrary slot per person across all ac
 
 ## Run the exercise
 
-1. **Two rounds.** Alternate which invitation comes first across sessions. Open [One More Clue 26](http://127.0.0.1:4211/?v=1&level=second_clue&seed=26) and [One More Clue 0](http://127.0.0.1:4211/?v=1&level=second_clue&seed=0) individually. Say “Try to earn as many points as you can on average. Play as you normally would.” Give no purchase advice. Record visible evidence and each action as it happens. Never require a purchase. Mark help, stops and prior exposure to feedback.
+1. **Two rounds.** Alternate which invitation comes first across sessions. Open [One More Clue 26](https://price-of-a-clue.vercel.app/?v=1&level=second_clue&seed=26) and [One More Clue 0](https://price-of-a-clue.vercel.app/?v=1&level=second_clue&seed=0) individually. Say “Try to earn as many points as you can on average. Play as you normally would.” Give no purchase advice. Record visible evidence and each action as it happens. Never require a purchase. Mark help, stops and prior exposure to feedback.
 2. **After each choice of market**, ask “What guided your decisions?” and “What does each number on the result screen tell you?” Paraphrase their answers anonymously before explaining anything.
-3. **Shorter round.** Open [The Short Round 1](http://127.0.0.1:4211/?v=1&level=short_round&seed=1). Ask “What would you do first, and why?” Record the prediction separately, then let them play. Prices stay the same while future trades fall from ten to five.
-4. **Laboratory.** Open the [Research Laboratory](http://127.0.0.1:4211/#lab). Press Reset. Confirm One More Clue (10 trades, fees 3 and 1). Ask “Which strategy do you expect to earn the most on average? Why?” Record the optional prediction **before** Reveal results. Repeat with The Unlock (12 trades, fees 5 and 1). Mark a skipped or late prediction explicitly. Ask “What changed between experiments? When would you stop buying? What makes that worthwhile?” Record the reasoning separately from the prediction.
+3. **Shorter round.** Open [The Short Round 1](https://price-of-a-clue.vercel.app/?v=1&level=short_round&seed=1). Ask “What would you do first, and why?” Record the prediction separately, then let them play. Prices stay the same while future trades fall from ten to five.
+4. **Laboratory.** Open the [Research Laboratory](https://price-of-a-clue.vercel.app/#lab). Press Reset. Confirm One More Clue (10 trades, fees 3 and 1). Ask “Which strategy do you expect to earn the most on average? Why?” Record the optional prediction **before** Reveal results. Repeat with The Unlock (12 trades, fees 5 and 1). Mark a skipped or late prediction explicitly. Ask “What changed between experiments? When would you stop buying? What makes that worthwhile?” Record the reasoning separately from the prediction.
 5. **Debrief last.** Ask “Where did you expect something different?” If willing, show seed 26 yourself, buy once, choose A and expand the comparison. Ask “A got −3 and B would have got +57. How would you judge the choice when it was made?” Record the explanation. Exclude the demonstration from gameplay counts. Thank the volunteer.
 
 ## Analysis plan
