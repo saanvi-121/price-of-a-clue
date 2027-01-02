@@ -1,6 +1,6 @@
 # Progress
 
-T01–T25 and D01–D04 are technically complete. T26 materials are ready. Human observations are pending. T27–T31 are complete locally through Chapter V review and challenge links. The T32 protocol, T33 spread sweep and T34 reviewer materials are complete. T35 passed clean-checkout verification. Chapter V is ready for deployment and remains local. The [game](https://price-of-a-clue.vercel.app/) and [Research Laboratory](https://price-of-a-clue.vercel.app/#lab) passed signed-out production checks. Volunteer playtesting, physical-device testing, actual screen-reader testing and demonstration recording remain pending.
+T01–T25 and D01–D04 are technically complete. T26 materials are ready. Human observations are pending. T27–T31 are complete locally through Chapter V review and challenge links. The T32 protocol, T33 spread sweep and T34 reviewer materials are complete. T35 passed clean-checkout verification. T36 published Chapter V and verified all three public challenges. The npm audit reassessment remains pending. The [game](https://price-of-a-clue.vercel.app/) and [Research Laboratory](https://price-of-a-clue.vercel.app/#lab) passed signed-out production checks. Volunteer playtesting, physical-device testing, actual screen-reader testing and demonstration recording remain pending.
 
 | Task | Day | Result | Technical | Evidence or blocker | Owner check |
 |---|---|---|---|---|---|
@@ -39,6 +39,7 @@ T01–T25 and D01–D04 are technically complete. T26 materials are ready. Human
 | T33 | 2 Jan | [Exact sweep](docs/SPREAD-MISSPECIFICATION.md#t33--reproduce-and-interpret-the-sweep) | Passed | 168 cells · 39 zero adaptive gaps · 504 policy scores cross-checked | Portfolio write-up deferred to T34 |
 | T34 | 2 Jan | [Reviewer guide](README.md#chapter-v-set-the-spread) and [one-minute demo](docs/DEMO.md) | Materials ready | Branch scores, break-even fee and 50% case checked | T35 release verification and human playtesting pending |
 | T35 | 2 Jan | Release candidate `f23a4b0` | Ready for deployment | Clean clone · 877 tests · byte-identical sweep · desktop and mobile challenges passed | Publication and human checks pending |
+| T36 | 2 Jan | [Chapter V in production](#t36--chapter-v-in-production) | Published and verified | 24 files matched · public seeds 1, 0 and 26 passed | Human checks, recording and npm audit reassessment pending |
 
 ## Design review
 
@@ -445,3 +446,21 @@ npm --prefix web run preview -- --host 127.0.0.1 --port 4196 --strictPort
 | [Legacy Seed 26](http://localhost:4173/?v=1&level=second_clue&seed=26) | Choose A and expand the same-fee B comparison | −3 in A, +57 in B | 0.00 |
 
 **Pending human checks.** Volunteer playtesting, testing on a physical mobile device, native sharing, listening comfort, actual screen-reader validation and demo recording remain pending. Browser viewport checks are technical evidence only.
+
+
+### T36 · Chapter V in production
+
+Published [`225972679ddf4df5d38de510d408982beb91090a`](https://github.com/saanvi-121/price-of-a-clue/commit/225972679ddf4df5d38de510d408982beb91090a) by fast-forwarding GitHub main from `5552358`. The review from [verified candidate `f23a4b0`](https://github.com/saanvi-121/price-of-a-clue/commit/f23a4b0210012ac33d1655f99a7bb307f9b8c7d0) to the deployed checkpoint found only a PROGRESS.md change. Both commits have web tree `add9aabcbcfcdffed661c58eb552b8a7b3255c73`. Vercel reported success for the existing production project. All 24 files served at [the public origin](https://price-of-a-clue.vercel.app/) matched the clean T35 build byte for byte.
+
+**Public browser verification.** Opened each invitation in a separate tab. Both spread clues were hidden until purchase. Bought one clue on each path. The spread review showed 1.10 points of value before the fee and 0.10 after it.
+
+| Public challenge | Observed choice and evidence | Net points | Expected points forgone |
+|---|---|---:|---:|
+| [Chapter V Seed 1](https://price-of-a-clue.vercel.app/?v=2&level=spread&seed=1) | Dealer win, A tight optimal | +159 | 0.00 |
+| [Chapter V Seed 0](https://price-of-a-clue.vercel.app/?v=2&level=spread&seed=0) | Dealer loss, A wide optimal | +39 | 0.00 |
+| Seed 0 replay | Dealer loss, A tight while A wide remained optimal | +59 | 7.24 |
+| [Legacy Seed 26](https://price-of-a-clue.vercel.app/?v=1&level=second_clue&seed=26) | Chose A and compared both markets with the same three-point fee | −3 in A, +57 in B | 0.00 |
+
+The [README](README.md) and [one-minute demo](docs/DEMO.md) now use the verified public Chapter V invitations. This follow-up changes documentation only.
+
+**Pending.** Volunteer playtests, physical-device checks including native sharing and listening comfort, screen-reader validation, demo recording and reassessment of the T25 npm audit finding remain open.

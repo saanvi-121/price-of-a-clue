@@ -1,6 +1,6 @@
 # Set the Spread in one minute
 
-**Before speaking** — Follow the [local preview instructions](../README.md#run-locally). Chapter V deployment is pending. Open [Seed 1 · local](http://localhost:4173/?v=2&level=spread&seed=1) and [Seed 0 · local](http://localhost:4173/?v=2&level=spread&seed=0) in separate tabs. Leave both clues unopened. Recording and human playtesting are pending.
+**Before speaking** — Open the live challenges [Seed 1](https://price-of-a-clue.vercel.app/?v=2&level=spread&seed=1) and [Seed 0](https://price-of-a-clue.vercel.app/?v=2&level=spread&seed=0) in separate tabs. Leave both clues unopened. Recording and human playtesting are pending.
 
 | Time | On screen | Say |
 |---|---|---|

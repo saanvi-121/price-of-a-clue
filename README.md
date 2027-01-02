@@ -1,6 +1,6 @@
 # The Price of a Clue
 
-**[Play the live game](https://price-of-a-clue.vercel.app/)** · [Seed 26 challenge](https://price-of-a-clue.vercel.app/?v=1&level=second_clue&seed=26) · [Chapter V · local](#chapter-v-set-the-spread) · [Research note](docs/RESEARCH-NOTE.md) · [One-minute demo](docs/DEMO.md) · [Run locally](#run-locally)
+**[Play the live game](https://price-of-a-clue.vercel.app/)** · [Seed 26 challenge](https://price-of-a-clue.vercel.app/?v=1&level=second_clue&seed=26) · [Chapter V · Seed 1](https://price-of-a-clue.vercel.app/?v=2&level=spread&seed=1) · [Seed 0](https://price-of-a-clue.vercel.app/?v=2&level=spread&seed=0) · [Research note](docs/RESEARCH-NOTE.md) · [One-minute demo](docs/DEMO.md) · [Run locally](#run-locally)
 
 **How much would you pay to know more?**
 
@@ -10,18 +10,20 @@ Choose a market now, or buy a clue first. After the round, compare what you coul
 
 **The original four chapters.** Can the option to buy a second clue make the first one worth buying? In The Unlock, committing to one clue loses 0.20 points on average and committing to both loses 0.24. Waiting to see the first result before spending again earns **+0.16**. The distinction matters because better information can leave the decision unchanged.
 
-**Now live.** Play practice or any of the four scored chapters, then [open the Research Laboratory](https://price-of-a-clue.vercel.app/#lab) to compare strategies without affecting your scores. No sign-in required. See the [verified release](docs/RELEASE.md).
+**Now live.** Try practice or any of the five chapters, then [open the Research Laboratory](https://price-of-a-clue.vercel.app/#lab) to compare strategies without affecting your scores. No sign-in required. See the [Chapter V release checks](PROGRESS.md#t36--chapter-v-in-production).
 
 ## Chapter V (Set the Spread)
 
-**Local only · deployment pending.** Can a clue pay for itself even if you choose the same market either way? In Chapter V it adds **0.10 expected points per round** because it changes the price you quote.
+Can a clue pay for itself even if you choose the same market either way? In Chapter V it adds **0.10 expected points per round** because it changes the price you quote.
 
-[Start the local preview](#run-locally), then open each challenge on that computer. Buy the one-point clue in each tab. It reveals a past dealer result in A. Your quote applies to 30 future opportunities.
+Open the two public challenges in separate tabs. Buy the one-point clue in each tab. It reveals a past dealer result in A. Your quote applies to 30 future opportunities.
 
-| Local challenge | Dealer result | Best choice | Expected net given the clue | Actual net on this seed |
+| Public challenge | Dealer result | Best choice | Expected net given the clue | Actual net on this seed |
 |---|---|---|---:|---:|
-| [Seed 1 · local](http://localhost:4173/?v=2&level=spread&seed=1) | Win | Market A, tight | 31.31 | +159 |
-| [Seed 0 · local](http://localhost:4173/?v=2&level=spread&seed=0) | Loss | Market A, wide | 16.82 | +39 |
+| [Seed 1](https://price-of-a-clue.vercel.app/?v=2&level=spread&seed=1) | Win | Market A, tight | 31.31 | +159 |
+| [Seed 0](https://price-of-a-clue.vercel.app/?v=2&level=spread&seed=0) | Loss | Market A, wide | 16.82 | +39 |
+
+**Try the other quote.** On Seed 0, select **Replay this round**, buy the clue again and choose A tight. You earn +59, yet the review shows 7.24 expected points forgone. A wide was the better bet with the evidence you had.
 
 Market A remains the better choice after either result. A win makes it more likely that A’s customers trade at random, so it pays to fill every order. After a loss, the wide quote cuts the loss on an informed trade from 8 to 4 points. That protection outweighs the missed trades.
 
@@ -39,9 +41,9 @@ The [script](reference/spread_sweep.py) compares three policies across **168 con
 
 At a true share of **50%** and a **1.00** fee, the clue is worth only **0.625**. The 40% policy buys it anyway. The benchmark commits to A wide and earns an extra **0.375 expected points per round**, or **0.0125 per opportunity**. See the [gap chart](docs/spread-sweep.svg), [exact CSV](docs/spread-sweep.csv) and [worked example](docs/SPREAD-MISSPECIFICATION.md). Human playtesting is pending.
 
-## Live game · Chapters I–IV
+## Chapters I–IV
 
-![The dark green chapter cover with two illustrated market cards, a practice option and the four chapters](docs/gallery/rc2-home.png)
+![Earlier chapter cover showing the practice option and Chapters I–IV](docs/gallery/rc2-home.png)
 
 *Start with one practice trade, or choose a chapter. Practice stays separate from scored attempts.*
 
@@ -139,9 +141,9 @@ npm --prefix web run build
 npm --prefix web run preview -- --port 4173 --strictPort
 ```
 
-Keep the preview running and open [the game](http://localhost:4173/) or either [Chapter V challenge](#chapter-v-set-the-spread). No account, API keys or backend are needed.
+Keep the preview running and open [the local game](http://localhost:4173/). To replay a challenge locally, append its query string to the preview address. No account, API keys or backend are needed.
 
-For development with hot reload, run `npm --prefix web run dev -- --host 127.0.0.1 --port 5173 --strictPort` and open [the development server](http://127.0.0.1:5173/). The challenge links above use the preview port.
+For development with hot reload, run `npm --prefix web run dev -- --host 127.0.0.1 --port 5173 --strictPort` and open [the development server](http://127.0.0.1:5173/).
 
 ### Reproduce the checks
 
