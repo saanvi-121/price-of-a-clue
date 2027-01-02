@@ -11,6 +11,7 @@ REF = ROOT / 'reference'
 sys.path.insert(0, str(REF))
 sys.dont_write_bytecode = True
 import clue_benchmark as model
+import spread_fixtures
 
 
 def same(a, b, path):
@@ -37,6 +38,15 @@ def check():
     if not __debug__:
         raise RuntimeError('Run without -O to enable assertions')
     model.check()
+    spread = spread_fixtures.fixtures()
+    same(spread, read('spread'), 'spread')
+    for name, optimal in [('flagship', ['buy']), ('below', ['buy']),
+                          ('tie', ['A wide', 'buy']), ('above', ['A wide']),
+                          ('sit', ['sit out'])]:
+        assert spread[name]['nodes']['start']['optimalActions'] == optimal
+    empty = [r for r in spread['flagship']['rounds'] if r['seed'] == 1810]
+    assert [(r['fills'], r['net']) for r in empty] == [(0, '0'), (0, '-1')]
+    print('PASS | spread decisions, fee boundary and seeded settlements')
     main = model.cases_json(model.CASES)
     same(main, read('decisions'), 'decisions')
     paths = []
@@ -76,13 +86,13 @@ def sync(copy):
     out=web/'tests'/'data'
     if copy:
         out.mkdir(parents=True,exist_ok=True)
-    for name in ('decisions.json','audits.json','rounds.json','lab.json'):
+    for name in ('decisions.json','audits.json','rounds.json','lab.json','spread.json'):
         src, dest=REF/name, out/name
         if copy and not dest.exists():
             shutil.copyfile(src,dest)
         if not dest.exists() or dest.read_bytes()!=src.read_bytes():
             raise SystemExit(f'Check {dest}. No existing file was overwritten.')
-    print('PASS | four web test files match the reference')
+    print('PASS | five web test files match the reference')
 
 
 if __name__=='__main__':

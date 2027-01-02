@@ -1,14 +1,13 @@
-# The Price of a Clue in one minute
+# Set the Spread in one minute
 
-**Preparation.** Open the [live seed 26 challenge](https://price-of-a-clue.vercel.app/?v=1&level=second_clue&seed=26) and [Research Laboratory](https://price-of-a-clue.vercel.app/#lab) in separate tabs. Reset the lab. Keep the [genuine preview captures](gallery/README.md#research-laboratory) available as a fallback. This is a script. Recording is pending.
+**Before speaking** — Follow the [local preview instructions](../README.md#run-locally). Chapter V deployment is pending. Open [Seed 1 · local](http://localhost:4173/?v=2&level=spread&seed=1) and [Seed 0 · local](http://localhost:4173/?v=2&level=spread&seed=0) in separate tabs. Leave both clues unopened. Recording and human playtesting are pending.
 
-| Time | On screen | Narration |
+| Time | On screen | Say |
 |---|---|---|
-| 0–8 s | Show A’s history and the two markets. | “I’m the dealer. One market has informed customers. A thousand buy and sell orders look useful, but both markets produce the same mix on average.” |
-| 8–19 s | Buy clue 1 for 3 points. Break the seal and return. | “I’ll pay three points to see a past result. A win is more likely in the random market. That raises A’s probability from half to five eighths.” |
-| 19–28 s | Skip clue 2 and choose A. | “Even a loss on the next clue would leave A ahead. I’ll save the fee and pick A for all ten trades.” |
-| 28–39 s | Point to the score and points forgone. | “Four wins and six losses cancel out. I’m down three after fees, yet I gave up zero expected points. My choices used the evidence I had.” |
-| 39–48 s | Expand Compare both markets and strategies. | “B would have made fifty-seven after the same fee. I couldn’t see those trades when I chose.” |
-| 48–60 s | Switch to the lab. Reveal the default, then select The Unlock and reveal again. | “In the lab, buying selectively earns one point two on average. In The Unlock, both fixed buying plans lose. Buying again only after a loss earns 0.16 points on average.” |
+| 0–10 s | Start on Seed 1. Point to the two quotes. | “Would you pay for a clue if you knew you’d pick the same market either way? Watch what happens to my price.” |
+| 10–22 s | Click **Buy clue · 1 point**. Under **Tight**, choose **Market A**. | “This past trade was a win. That makes random customers more likely in A. I’ll quote tight so every order trades.” |
+| 22–36 s | Switch to Seed 0. Buy the clue. Under **Wide**, choose **Market A**. | “Here I lost the past trade. I still prefer A, but now I want protection. Going wide cuts each loss from eight points to four, but fewer customers accept my quote.” |
+| 36–46 s | Scroll to **Decision review**. Point to points forgone. | “Both choices gave up zero expected points. The actual scores differ because different orders filled and settled.” |
+| 46–60 s | Point to **Before the clue** and the two expected scores. | “Choosing A wide immediately earns twenty-three on average. Adjusting my quote earns twenty-three point one after the fee. That extra tenth of a point is what the clue buys me.” |
 
-**Rehearsal cue.** Explain the update without reading a formula. Out of equally likely market types, dealer wins occur at rates of 50% and 30%. The random market accounts for 50 of those 80 relative units, or 62.5%. The hypothetical frequencies explain the model and are unrelated to volunteer data.
+**Rehearsal check** — Seed 1 settles at +159 and Seed 0 at +39 on these paths. Use the [probability-weighted calculation](SPREAD-SETTING.md) to explain the expected gain. The two scores are individual examples.

@@ -1,16 +1,45 @@
 # The Price of a Clue
 
-**[Play the live game](https://price-of-a-clue.vercel.app/)** · [Seed 26 challenge](https://price-of-a-clue.vercel.app/?v=1&level=second_clue&seed=26) · [Research note](docs/RESEARCH-NOTE.md) · [One-minute demo](docs/DEMO.md) · [Run locally](#run-locally)
+**[Play the live game](https://price-of-a-clue.vercel.app/)** · [Seed 26 challenge](https://price-of-a-clue.vercel.app/?v=1&level=second_clue&seed=26) · [Chapter V · local](#chapter-v-set-the-spread) · [Research note](docs/RESEARCH-NOTE.md) · [One-minute demo](docs/DEMO.md) · [Run locally](#run-locally)
 
 **How much would you pay to know more?**
 
-You’re the dealer. Two markets offer the same prices, but in one of them some customers know what the contract will be worth. You can see a thousand past orders for free. Finding out how one of those trades ended costs points.
+You’re the dealer. In one of two markets, some customers know what the contract will be worth. You can see which way past customers traded for free. Finding out how a trade ended costs points.
 
 Choose a market now, or buy a clue first. After the round, compare what you could reasonably expect with what actually happened.
 
-**Research question.** Can the option to buy a second clue make the first one worth buying? In The Unlock, committing to one clue loses 0.20 points on average and committing to both loses 0.24. Waiting to see the first result before spending again earns **+0.16**. The distinction matters because better information can leave the decision unchanged.
+**The original four chapters.** Can the option to buy a second clue make the first one worth buying? In The Unlock, committing to one clue loses 0.20 points on average and committing to both loses 0.24. Waiting to see the first result before spending again earns **+0.16**. The distinction matters because better information can leave the decision unchanged.
 
 **Now live.** Play practice or any of the four scored chapters, then [open the Research Laboratory](https://price-of-a-clue.vercel.app/#lab) to compare strategies without affecting your scores. No sign-in required. See the [verified release](docs/RELEASE.md).
+
+## Chapter V (Set the Spread)
+
+**Local only · deployment pending.** Can a clue pay for itself even if you choose the same market either way? In Chapter V it adds **0.10 expected points per round** because it changes the price you quote.
+
+[Start the local preview](#run-locally), then open each challenge on that computer. Buy the one-point clue in each tab. It reveals a past dealer result in A. Your quote applies to 30 future opportunities.
+
+| Local challenge | Dealer result | Best choice | Expected net given the clue | Actual net on this seed |
+|---|---|---|---:|---:|
+| [Seed 1 · local](http://localhost:4173/?v=2&level=spread&seed=1) | Win | Market A, tight | 31.31 | +159 |
+| [Seed 0 · local](http://localhost:4173/?v=2&level=spread&seed=0) | Loss | Market A, wide | 16.82 | +39 |
+
+Market A remains the better choice after either result. A win makes it more likely that A’s customers trade at random, so it pays to fill every order. After a loss, the wide quote cuts the loss on an informed trade from 8 to 4 points. That protection outweighs the missed trades.
+
+Before seeing the clue, the best immediate choice is A wide at **23.00** expected points. Buying and adjusting the quote earns **24.10** before the fee, so **1.10** is the break-even price. Paying 1.00 leaves **23.10**. The two seed scores illustrate individual rounds. The [model calculation](docs/SPREAD-SETTING.md) weights all possible outcomes.
+
+### Reproduce the robustness sweep
+
+What if the dealer assumes 40% of customers in the mixed market are informed and the true share differs? From the repository root, run this command with Python 3.10+ and its standard library.
+
+```sh
+python3 reference/spread_sweep.py
+```
+
+The [script](reference/spread_sweep.py) compares three policies across **168 configurations** using exact fractions. One always chooses A wide. Another adapts under the 40% assumption. The benchmark knows the true share but still has to infer which market is which. All three earn their scores under the true model.
+
+At a true share of **50%** and a **1.00** fee, the clue is worth only **0.625**. The 40% policy buys it anyway. The benchmark commits to A wide and earns an extra **0.375 expected points per round**, or **0.0125 per opportunity**. See the [gap chart](docs/spread-sweep.svg), [exact CSV](docs/spread-sweep.csv) and [worked example](docs/SPREAD-MISSPECIFICATION.md). Human playtesting is pending.
+
+## Live game · Chapters I–IV
 
 ![The dark green chapter cover with two illustrated market cards, a practice option and the four chapters](docs/gallery/rc2-home.png)
 
@@ -41,7 +70,7 @@ The clue shows a dealer win. Market A now has a 62.5% chance of being the random
 
 </details>
 
-## Four chapters, one Bayesian decision engine
+## Bayesian decisions in Chapters I–IV
 
 Each contract settles independently at 90 or 110 with equal probability. The dealer buys at 98 and sells at 102. Each trade earns 12 points or loses 8. The random market has a 50% win rate. In the other market, 40% of customers know the settlement, leaving the dealer a 30% win rate. Expected profit per trade is therefore +2 or −2.
 
@@ -106,10 +135,13 @@ Use Node.js 26.x with npm and Python 3.10+ for the independent checks. From the 
 
 ```sh
 npm --prefix web ci
-npm --prefix web run dev -- --host 127.0.0.1 --port 5173 --strictPort
+npm --prefix web run build
+npm --prefix web run preview -- --port 4173 --strictPort
 ```
 
-Open [the game](http://127.0.0.1:5173/). No account, API keys or backend are needed.
+Keep the preview running and open [the game](http://localhost:4173/) or either [Chapter V challenge](#chapter-v-set-the-spread). No account, API keys or backend are needed.
+
+For development with hot reload, run `npm --prefix web run dev -- --host 127.0.0.1 --port 5173 --strictPort` and open [the development server](http://127.0.0.1:5173/). The challenge links above use the preview port.
 
 ### Reproduce the checks
 
@@ -126,6 +158,8 @@ python3 reference/clue_benchmark.py --rounds 1000000 --seed 241226
 ## Architecture
 
 React and TypeScript render the game with Tailwind CSS and shared archive styles. Vite builds a static client. Vitest checks the browser logic against fixtures from an independent Python implementation.
+
+Chapter V uses a [v2 invitation](web/src/lib/challenge.ts) and a [spread engine](web/src/engine/spread.ts) that fixes fill draws before play. Its [review](web/src/ui/SpreadReview.tsx) grades the commitment using only purchased evidence. The diagram below covers the original v1 chapters and laboratory.
 
 ```mermaid
 flowchart TD

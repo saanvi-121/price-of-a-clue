@@ -10,7 +10,7 @@ export type Trade = Readonly<{
   dealer: number
 }>
 
-function stream(seed: number) {
+export function stream(seed: number) {
   if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) {
     throw new RangeError('Invalid seed')
   }

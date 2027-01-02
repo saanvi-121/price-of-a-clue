@@ -108,7 +108,7 @@ dialog::backdrop { background: rgb(5 24 20 / .7); }
 .hero-actions > button:first-child { min-height: 52px; padding-inline: var(--lg); }
 .hero-actions > button:first-child::after, .commit::after { content: '→' / ''; margin-left: 18px; }
 .chapters h2 { margin-top: 0; }
-.chapters ol { display: grid; grid-template-columns: repeat(4,1fr); margin: var(--lg) 0 var(--xxl); }
+.chapters ol { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); margin: var(--lg) 0 var(--xxl); }
 .chapters li { position: relative; padding: 4px 8%; border-left: 1px solid var(--line); font-size: 15px; color: var(--quiet); }
 .chapters li:first-child { padding-left: 0; border: 0; }
 .chapters button { text-align: left; }
@@ -413,4 +413,18 @@ button.wax, button.wax:enabled:hover { padding: 0; width: 100%; position: relati
   .lab-control { margin-top: var(--md); }
   .laboratory > .lab-line { gap: var(--xs); }
   .lab-study tbody th { overflow-wrap: anywhere; }
+}
+
+.spread .quote { border-block-start: 1px solid var(--line); padding-block: var(--md); }
+.spread .quote h3 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.spread .quote strong { color: var(--metal); }
+.spread .quote p { color: var(--quiet); margin: var(--sm) 0 var(--md); }
+.spread .receipt { padding: var(--md); background: var(--surface); border-left: 3px solid var(--metal); }
+.spread .receipt:focus { outline: none; }
+.spread .receipt strong { color: var(--metal); }
+.spread .ledger { margin-block: var(--lg); }
+.spread .ledger div { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding-block: 10px; }
+.spread .ledger div:last-child { color: var(--metal); font-weight: bold; }
+@media (max-width: 900px) {
+  .chapters li:last-child { grid-column: 1 / -1; }
 }

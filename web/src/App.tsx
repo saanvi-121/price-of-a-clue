@@ -4,6 +4,7 @@ import { playerView } from './game/playerView'
 import { commit, newPractice, replay, type PracticeRound } from './game/practice'
 import { SoundProvider } from './ui/Sound'
 import { Laboratory } from './ui/Laboratory'
+import { SpreadRound } from './ui/SpreadRound'
 import { ArchiveNav } from './ui/ArchiveNav'
 import { Landing, Practice } from './ui/Screens'
 import { MarketChoice, PracticeSummary } from './ui/PracticeRound'
@@ -37,9 +38,10 @@ function startRound(level: Level, seed: number) {
 }
 
 export default function App() {
+  const [challenge] = useState(() => parseChallenge(window.location.search))
   const [mainRound, setMainRound] = useState<Round | 'invalid' | null>(() => {
-    const challenge = parseChallenge(window.location.search)
     if (!challenge || challenge === 'invalid') return challenge
+    if (challenge.level === 'spread') return null
     return startRound(challenge.level, challenge.seed)
   })
 
@@ -60,14 +62,19 @@ export default function App() {
   }, [lab])
 
   function showLab(open: boolean) {
-    // Leave v1 invitations intact, including when suspending a paid round.
+    // Leave invitations intact, including when suspending a paid round.
     if (!window.location.search && (open || window.location.hash === '#lab')) {
       window.history.replaceState(null, '', open ? '/#lab' : '/')
     }
     setLab(open)
   }
 
-  function play(level: Level, seed?: number) {
+  const [spreadSeed, setSpreadSeed] = useState<number | null>(
+    challenge && challenge !== 'invalid' && challenge.level === 'spread' ? challenge.seed : null,
+  )
+
+  function play(level: Level | 'spread', seed?: number) {
+    if (lab && level === 'spread' && spreadSeed !== null) return showLab(false)
     if (lab && mainRound && mainRound !== 'invalid' && mainRound.world.level === level) {
       showLab(false)
       return
@@ -76,7 +83,9 @@ export default function App() {
     leaveChallenge()
     setRound(null)
     setPracticing(false)
-    setMainRound(startRound(level, seed ?? crypto.getRandomValues(new Uint32Array(1))[0]))
+    const nextSeed = seed ?? crypto.getRandomValues(new Uint32Array(1))[0]
+    setSpreadSeed(level === 'spread' ? nextSeed : null)
+    setMainRound(level === 'spread' ? null : startRound(level, nextSeed))
   }
 
   const [practicing, setPracticing] = useState(false)
@@ -90,6 +99,7 @@ export default function App() {
   function home() {
     showLab(false)
     leaveChallenge()
+    setSpreadSeed(null)
     setMainRound(null)
     setRound(null)
     setPracticing(false)
@@ -105,7 +115,7 @@ export default function App() {
     setPracticing(true)
   }
 
-  const current = mainRound === 'invalid' ? 'invalid' : mainRound?.world.level ?? (practicing ? 'practice' : 'home')
+  const current = mainRound === 'invalid' ? 'invalid' : mainRound?.world.level ?? (spreadSeed !== null ? 'spread' : practicing ? 'practice' : 'home')
   let screen
   if (mainRound === 'invalid') {
     screen = (
@@ -117,6 +127,8 @@ export default function App() {
     )
   } else if (mainRound) {
     screen = <MainRound progress={progress} key={mainRound.world.level} initial={mainRound} onPlay={play} onHome={home} />
+  } else if (spreadSeed !== null) {
+    screen = <SpreadRound key={spreadSeed} seed={spreadSeed} onHome={home} onNew={() => play('spread')} />
   } else if (!practicing) {
     screen = <Landing onLab={() => showLab(true)} progress={progress} onStart={practice} onPlay={play} />
   } else {
@@ -145,7 +157,7 @@ export default function App() {
     <SoundProvider>
       <ArchiveNav current={lab ? 'lab' : current} onLab={() => showLab(true)} progress={progress} onHome={home} onPlay={play} onStart={practice} />
       <div ref={game} hidden={lab}>{lab && current === 'home' ? null : screen}</div>
-      {lab && <Laboratory onReturn={() => showLab(false)} resume={!!mainRound || practicing} />}
+      {lab && <Laboratory onReturn={() => showLab(false)} resume={!!mainRound || spreadSeed !== null || practicing} />}
     </SoundProvider>
   )
 }

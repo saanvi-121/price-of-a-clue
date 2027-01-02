@@ -1,6 +1,6 @@
 # Progress
 
-T01–T24 and D01–D04 are technically complete. The [game](https://price-of-a-clue.vercel.app/) and [Research Laboratory](https://price-of-a-clue.vercel.app/#lab) passed signed-out production checks. Volunteer playtesting, physical-device testing, actual screen-reader testing and demonstration recording remain pending.
+T01–T25 and D01–D04 are technically complete. T26 materials are ready. Human observations are pending. T27–T31 are complete locally through Chapter V review and challenge links. The T32 protocol, T33 spread sweep and T34 reviewer materials are complete. Chapter V deployment is pending. The [game](https://price-of-a-clue.vercel.app/) and [Research Laboratory](https://price-of-a-clue.vercel.app/#lab) passed signed-out production checks. Volunteer playtesting, physical-device testing, actual screen-reader testing and demonstration recording remain pending.
 
 | Task | Day | Result | Technical | Evidence or blocker | Owner check |
 |---|---|---|---|---|---|
@@ -28,6 +28,16 @@ T01–T24 and D01–D04 are technically complete. The [game](https://price-of-a-
 | T22 | 30 Dec | [Small research exercise](docs/RESEARCH.md) | Protocol ready | Local rehearsal passed · human results pending | Invite willing classmates and obtain consent |
 | T23 | 31 Dec | [Document and reproduce the result](docs/RESEARCH-NOTE.md) | Passed locally | 778 tests · 1,000,000 paired rounds · all 1,375 settings | [Record seed 26](docs/DEMO.md) and explain the posterior unaided |
 | T24 | 1 Jan | [Portfolio release](docs/RELEASE.md) | Technically complete | 5bacda5 · 24 production files matched · nine public screenshots | Record the demo and complete human checks |
+| T25 | 2 Jan | T24 baseline recheck | Passed | 5552358 · 778 tests · Seed 26 audit matched | No new human checks |
+| T26 | 2 Jan | [Facilitator plan](docs/T26.md) · [Player instructions](docs/T26-PLAYER.md) · blank private worksheet | Materials ready | Human observations pending | Run three sessions before selecting a fix |
+| T27 | 2 Jan | [Spread-setting model](docs/SPREAD-SETTING.md) | Exact arithmetic passed | A tight after W, A wide after L · 23.10 net vs 23 without purchase | Search deferred to T28 |
+| T28 | 2 Jan | [Exact spread search](reference/spread_search.py) | 56 of 324 cases qualify | T27 recovered · break-even fee 11/10 · net gain 1/10 | Gameplay deferred to T29 |
+| T29 | 2 Jan | [Spread engine](web/src/engine/spread.ts) | Passed | 18 decision states · 37 settlements · 836 tests · v1 unchanged | Chapter selection and UI deferred to T30 |
+| T30 | 2 Jan | [Set the Spread](web/src/ui/SpreadRound.tsx) | Local production preview passed | 869 tests · 6 browser settlements matched Python · v1 Seed 26 passed | Review and sharing deferred to T31 |
+| T31 | 2 Jan | [Spread review](web/src/ui/SpreadReview.tsx) and v2 invitations | Local production preview passed | Both branches replayed · 877 tests · legacy Seed 26 passed | Public deployment not performed |
+| T32 | 2 Jan | [Cost of assuming 40%](docs/SPREAD-MISSPECIFICATION.md) | Protocol ready | Both exact 40% checks passed | Sweep and chart deferred to T33 |
+| T33 | 2 Jan | [Exact sweep](docs/SPREAD-MISSPECIFICATION.md#t33--reproduce-and-interpret-the-sweep) | Passed | 168 cells · 39 zero adaptive gaps · 504 policy scores cross-checked | Portfolio write-up deferred to T34 |
+| T34 | 2 Jan | [Reviewer guide](README.md#chapter-v-set-the-spread) and [one-minute demo](docs/DEMO.md) | Materials ready | Branch scores, break-even fee and 50% case checked | T35 release verification and human playtesting pending |
 
 ## Design review
 
@@ -289,3 +299,111 @@ Record actual commands, results, local commit IDs, the next task and any open ch
 - Published [`5bacda56682e85967220f2ae9845aea31ccc1c23`](https://github.com/saanvi-121/price-of-a-clue/commit/5bacda56682e85967220f2ae9845aea31ccc1c23) by normal fast-forward from `cab6c1b`. Vercel reported success. All 24 public files matched the approved build. GitHub rendered all nine distinct screenshots and the research note without sign-in.
 - Signed-out Chrome verified both lab presets at six viewport sizes, keyboard math disclosure, practice, all four chapters, sharing fallback, saved progress and replay. [Seed 26](https://price-of-a-clue.vercel.app/?v=1&level=second_clue&seed=26) returned −3 in A and +57 in B with equal fees of 3 and 0.00 expected points forgone.
 - Résumé and interview notes remain outside the publication tree. **Pending human checks** include volunteer playtesting, a physical device, an actual screen reader and recording the [demonstration](docs/DEMO.md). No participant results are claimed.
+
+### T25 · T24 baseline checkpoint
+
+On 2 January 2027, a fresh clone of local branch `t24-rc1` at `555235826f153108ad4d3eccc3af3e5b5f02bf1e` was clean before setup and after the build. Node 26.5.0 and Python 3.14.6 were used.
+
+| Command | Observed result |
+|---|---|
+| `npm --prefix web ci` | Passed. npm reported one moderate vulnerability and an install-script warning for fsevents 2.3.3. Dependencies unchanged. |
+| `python3 tools/verify.py --web` | All five groups passed, including 486 paths, 1,375 settings, 23 rounds and four matching fixture files. |
+| `npm --prefix web test` | 778 of 778 tests passed across 20 files. |
+| `npm --prefix web run lint` | ESLint passed with no diagnostics. |
+| `npm --prefix web run build` | TypeScript and Vite passed. |
+| `python3 reference/clue_benchmark.py --rounds 1000000 --seed 241226` | Output matched `docs/benchmark.txt` byte for byte. |
+
+**Browser check.** With `npm --prefix web run preview`, open `/?v=1&level=second_clue&seed=26`. I bought clue 1 for 3 points and broke the seal. Selling at 102 against a settlement of 90 revealed a historical win of 12. I skipped clue 2 and chose A. Four wins and six losses yielded 0 before fees and **−3 net**. Parallel replay showed B at +60 before the same fee and **+57 net**.
+
+The audit matched the [README](README.md) exactly. Best starting value +1.20 − 0.00 points forgone + 0.80 clue surprise − 5.00 trade surprise = **−3.00**. The subsequent trades were unknown when choosing A, so B’s higher realized score did not affect decision quality.
+
+
+### T27 · Spread-setting model
+
+Checked all 15 entries in the [worked example](docs/SPREAD-SETTING.md) using exact fractions for filled wins, filled losses, no fills and sitting out. With prior odds 2 to 1 for A being random, the optimal branches give (407 + 286)/30 = 23.10 net. Changing the quote adds 1.10 before the one-point fee and 0.10 after it. No game changes or parameter search.
+
+
+### T28 · Exact spread search
+
+Run `python3 reference/spread_search.py` from the repository root. Add `--all` for every qualifying case. The [reference search](reference/spread_search.py) uses exact fractions and checks T27 only after filtering. A separate check over all 25 pairs of contingent actions per case confirmed the same 56 matches.
+
+The grid crosses opportunities (25, 30, 35), prior probability that A is random (1/2, 3/5, 2/3, 7/10), informed share in M (3/10, 2/5, 1/2), uninformed wide fill (1/5, 1/4, 3/10) and fee (1/2, 1, 3/2). Other rules follow [T27](docs/SPREAD-SETTING.md). Each branch must have a unique winning quote across all five actions. Its market must stay the same, its spread must switch and the purchase must strictly improve expected net points.
+
+For T27, committing immediately to A wide earns 23. Buying earns 241/10 gross and 231/10 net at fee 1. The **break-even fee is 11/10**, leaving **1/10** expected upside at the current price.
+
+| Outcome | Probability | Best net | Runner-up net | Margin |
+|---|---:|---:|---:|---:|
+| W | 13/30 | A tight 407/13 | A wide 374/13 | 33/13 |
+| L | 17/30 | A wide 286/17 | A tight 163/17 | 123/17 |
+
+All three boundary checks passed. At fees 109/100, 11/10 and 111/100, buying earns 2301/100 (wins), 23 (ties, prefer immediate commitment) and 2299/100 (loses), respectively.
+
+
+### T29 · Spread decisions and settlement
+
+- **Engine.** `web/src/engine/spread.ts` evaluates expected final scores and settles seeded opportunities. `web/src/engine/world.ts` exports the existing stream without changing v1 draws. Spread rounds draw the assignment, one historical A order, then A and B futures. Every order consumes settlement, informed status, side and acceptance draws. Both quotes share the same opportunities.
+- **Reference.** `reference/spread_fixtures.py` uses T28 fractions for decisions and independently reproduces seed draws and realized payoffs. Generated `reference/spread.json` and copied it to `web/tests/data/spread.json` with `python3 tools/verify.py --sync`. Updated `tools/verify.py` to recompute the reference and check the web copy. Running `python3 reference/spread_fixtures.py | cmp - reference/spread.json` confirmed byte-for-byte reproduction.
+- **Coverage.** `web/tests/spread.test.ts` checks six models at start, W and L against exact fractions within 1e−9, including every available action and the ordered set of optima. The flagship buys for 23.10 versus 23, then chooses A tight on W or A wide on L. At fees 1.09, 1.10 and 1.11 the optimal sets are respectively buy alone, A wide and buy (prefer A wide), and A wide alone. Two stress cases use a fair prior and fee 30 to test strict sitting out and a five-way commitment tie.
+- **Settlement.** The 37 fixtures include all five commitments with and without purchase, both hidden assignments, both clue outcomes and fractional fees. Seed 1810 has zero A-wide fills in 30 opportunities. Both that round and sitting out score 0 without a clue and −1 after purchase at the flagship fee.
+- **Checks.** `python3 tools/verify.py --web` passed, including all 23 saved v1 rounds across four chapters. Seed 26 still gives A −3, B +57 with equal fees and 0.00 points forgone. `npm --prefix web test` passed 836 tests in 21 files, including 58 new tests. `npm --prefix web run lint` and `npm --prefix web run build` passed. These are engine checks only. Chapter selection and player-facing UI remain T30.
+
+
+### T30 · Set the Spread
+
+Chapter V opens from the landing picker and Chapters drawer. The round shows bid and ask, the fill trade-off, an optional historical A clue and five commitments. The result reconciles gross profit, fee and net across 30 opportunities. Chapter V scores stay on the result screen. Saved progress and challenge parsing still cover Chapters I–IV. Decision review and spread links remain T31.
+
+**Local production browser checks.** At both viewport sizes, Tab reached the purchase control, Enter revealed one receipt and Space committed the quote. Repeated keys and double-clicks produced one charge and one settlement. No horizontal overflow appeared. Each displayed result matched the Python fixture generator’s `settlement(T27, seed, action, purchased)` in `reference/spread_fixtures.py`.
+
+| Viewport | Seed | Path | Fills | Gross − fee = net |
+|---|---:|---|---:|---:|
+| 1440 × 900 | 3484173798 | Buy, A tight | 30 | 120 − 1 = 119 |
+| 1440 × 900 | 2012519975 | Skip, B wide | 18 | −32 − 0 = −32 |
+| 1440 × 900 | 3683130195 | Buy, sit out | 0 | 0 − 1 = −1 |
+| 375 × 812 | 240953834 | Buy, A tight | 30 | −20 − 1 = −21 |
+| 375 × 812 | 2958765584 | Skip, B wide | 17 | −8 − 0 = −8 |
+| 375 × 812 | 4291107931 | Buy, sit out | 0 | 0 − 1 = −1 |
+
+The legacy `/?v=1&level=second_clue&seed=26` browser replay returned A −3, B +57 and 0.00 points forgone after buying once and choosing A.
+
+**Automated checks.** `web/tests/spreadRound.test.tsx` checks 32 rendered settlements against the saved Python fixtures, including seed 1810 with no A-wide fills (0 unpaid, −1 paid), plus a repeated-tap and reset test. `python3 tools/verify.py --web`, `npm --prefix web test` (869 tests in 22 files), `npm --prefix web run lint` and `npm --prefix web run build` passed. Mobile checks used a browser viewport. Human observations remain pending.
+
+
+### T31 · Same market, different quotes
+
+Run `npm --prefix web run build` and `npm --prefix web run preview -- --port 4173 --strictPort` if the local preview is stopped. These links work on the serving computer. **Challenge a friend** uses the current origin with only version, level and seed. Version 2 selects the spread draw order. Version 1 remains exclusive to the original four chapters.
+
+| Local challenge | Buy one clue, then choose | Expected net after reveal | Observed settlement |
+|---|---|---:|---|
+| [Seed 1](http://localhost:4173/?v=2&level=spread&seed=1) | Dealer win → A tight | 407/13 ≈ 31.31 | 30 fills · 160 − 1 = 159 |
+| [Seed 0](http://localhost:4173/?v=2&level=spread&seed=0) | Dealer loss → A wide | 286/17 ≈ 16.82 | 5 fills · 40 − 1 = 39 |
+
+**Review.** A wide is the best immediate choice at 23.00. Buying and responding optimally averages 24.10 before the fee and 23.10 after it, adding 1.10 gross and 0.10 net. The review receives only the commitment and purchased evidence. Both optimal paths forgo 0.00. On seed 0, A tight realized +59 but gave up 123/17 ≈ 7.24 expected points after the loss. Skipping and choosing A wide forgoes 0.10 on either seed without revealing the hidden branch.
+
+**Browser checks.** Fresh tabs at desktop widths (1440 for seed 1, 1280 for seed 0) and 375 × 812 mobile viewport opened Chapter V without a purchase. Verified the invitation field, hidden clue, reveal, settlement, review and identical replay text on both branches. Replaying restored the purchase offer. Checked the suboptimal seed 0 path at both sizes. [Legacy Seed 26](http://localhost:4173/?v=1&level=second_clue&seed=26) still showed −3 in A, +57 in B and 0.00 points forgone.
+
+**Automated checks.** `python3 tools/verify.py --web` passed including 23 v1 worlds. `npm --prefix web test` passed 877 tests in 22 files, including invitation validation, replay and skipped-clue grading. `npm --prefix web run lint`, `npm --prefix web run build` and `git diff --check` passed.
+
+
+### T32 · Cost of assuming 40%
+
+The [experiment protocol](docs/SPREAD-MISSPECIFICATION.md) specifies 21 true shares and eight fees. Each policy chooses under its own assumption. The true share determines both clue weights and payoffs for all three frozen plans. The primary measure is benchmark net minus adaptive 40% net, divided by 30 opportunities.
+
+Checked the two 40% cases with exact fractions from `scores` and `branches` in `reference/spread_search.py`. At fee 1.00 the fixed A-wide policy earns 23.00 and both adaptive policies earn 23.10, a fixed-policy gap of 1/300 per opportunity. At fee 1.10 buying ties immediate commitment at 23.00, so both adaptive policies choose A wide without paying. The sweep and chart remain T33.
+
+
+### T33 · Spread misspecification sweep
+
+Run `python3 reference/spread_sweep.py` from the root to regenerate the [CSV](docs/spread-sweep.csv) and [chart](docs/spread-sweep.svg). The [script](reference/spread_sweep.py) uses exact fractions. Repeating the command produced byte-identical files. An independent check using joint assignment and clue probabilities matched all 504 sets of policy decisions, scores and gaps.
+
+- The benchmark matched the best of 30 plans in each of 168 cells and never trailed either comparator. Both adaptive policies agreed at 40% for all eight fees. At 1.00 the fixed policy earned 23.00 and both adaptive policies earned 23.10. At 1.10 both adaptive policies resolved the tie by committing to A wide for 23.00.
+- The adaptive 40% policy matched the benchmark in 39 cells. At 35% and fee 1.00 both buy and use A tight after W and A wide after L. At 50% and the same fee the benchmark commits to A wide. Buying costs 3/8 per round or 1/80 per opportunity. The [hand calculation and attribution rules](docs/SPREAD-MISSPECIFICATION.md#t33--reproduce-and-interpret-the-sweep) explain why. No loss came from choosing the wrong market.
+- Checked all 168 chart cells and verified the purchase, quote, market and sit-out costs sum to each adaptive gap. T34 retains the portfolio write-up.
+
+
+### T34 · Reviewer and interview materials
+
+Updated the [README](README.md#chapter-v-set-the-spread) with both local invitations, preview setup, the quote switch and the sweep command. The [demo](docs/DEMO.md) walks through both branches. Prepared a two-minute spoken walkthrough, one résumé bullet and three worked interview answers in the ignored local file `private/T34-interview.md`.
+
+Checked the branch choices and scores against `reference/spread.json` and the exact calculations in `reference/spread_search.py`. The 40% model gives 24.10 gross versus 23.00 immediately, a 1.10 break-even fee and a 0.10 gain after paying 1.00. At 50%, the 40% policy pays 1.00 for 0.625 of value. The CSV confirms a loss of 0.375 per round or 0.0125 per opportunity.
+
+`python3 reference/spread_sweep.py` regenerated the 168-row CSV and SVG byte for byte. `python3 tools/verify.py --web` passed. Checked document paths and local invitation parameters against T31. Chapter V remains local. Release verification is T35. Human playtesting and demo recording remain pending.

@@ -9,7 +9,7 @@ type LandingProps = {
   onLab: () => void
   progress: Progress
   onStart: () => void
-  onPlay: (level: Level, seed?: number) => void
+  onPlay: (level: Level | 'spread', seed?: number) => void
 }
 
 export function Landing({ onLab, onStart, onPlay, progress }: LandingProps) {
@@ -49,6 +49,14 @@ export function Landing({ onLab, onStart, onPlay, progress }: LandingProps) {
               <LevelBrief level={level} />
             </li>
           ))}
+          <li>
+            <button aria-label="5 · Set the Spread" onClick={() => onPlay('spread')}>
+              <small>Chapter V</small>
+              <span>Set the Spread</span>
+            </button>
+            <p>30 opportunities · 1 clue</p>
+            <p>Would you trade less often for a better price?</p>
+          </li>
         </ol>
       </section>
       <Experiment />

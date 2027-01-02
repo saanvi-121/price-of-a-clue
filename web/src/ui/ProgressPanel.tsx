@@ -24,7 +24,7 @@ export function ProgressPanel({ progress }: { progress: Progress }) {
       <p>Levels completed · {completed.length} of {levelOrder.length}</p>
       {completed.length > 0 && <p>{completed.map(level => levels[level].title).join(' · ')}</p>}
       <p>First attempts · {firstAttempts} · {signed(firstNet)} net points</p>
-      <p className="my-3">Only your first score for each level and seed counts here. Practice is separate. History stays in this browser. Private tabs may forget it when you close them.</p>
+      <p className="my-3">Chapters I–IV track your first score for each level and seed. Chapter V scores stay on the result screen. Practice is separate. History stays in this browser. Private tabs may forget it when you close them.</p>
       {warning && <p role="status">{warning}</p>}
       {rows.length > 0 && (
         <details className="my-3">

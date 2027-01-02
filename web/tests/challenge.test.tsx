@@ -29,7 +29,7 @@ it.each(examples)('recreates the full $level world for seed $seed', example => {
   const url = challengeLink('https://example.org:8443', world)
   expect(url).toBe(`https://example.org:8443/?v=1&level=${example.level}&seed=${example.seed}`)
   const parsed = parseChallenge(new URL(url).search)
-  if (!parsed || parsed === 'invalid') throw Error('Invalid invitation')
+  if (!parsed || parsed === 'invalid' || parsed.level === 'spread') throw Error('Invalid invitation')
   const fresh = generateWorld(parsed.level, parsed.seed)
   expect(fresh).toStrictEqual(world)
   expect(fresh.history.slice(0, example.clues.length)).toEqual(example.clues)
@@ -41,6 +41,7 @@ it.each(examples)('recreates the full $level world for seed $seed', example => {
 })
 
 it.each([
+  'v=1&level=spread&seed=1', 'v=2&level=spread&seed=01', 'v=2&level=spread&seed=0&paid=1',
   'v=2&level=unlock&seed=0', 'v=01&level=unlock&seed=0', 'level=unlock&seed=0',
   'v=1&seed=0', 'v=1&level=unlock', 'v=1&level=other&seed=0', 'v=1&level=constructor&seed=0',
   'v=1&level=unlock&seed=0&score=12', 'v=1&v=1&level=unlock&seed=0',

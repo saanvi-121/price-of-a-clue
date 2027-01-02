@@ -7,11 +7,11 @@ import { ProgressPanel } from './ProgressPanel'
 
 type Props = {
   onLab: () => void
-  current: Level | 'lab' | 'practice' | 'home' | 'invalid'
+  current: Level | 'spread' | 'lab' | 'practice' | 'home' | 'invalid'
   progress: Progress
   onHome: () => void
   onStart: () => void
-  onPlay: (level: Level) => void
+  onPlay: (level: Level | 'spread') => void
 }
 
 export function ArchiveNav({ current, progress, onLab, onHome, onStart, onPlay }: Props) {
@@ -85,6 +85,9 @@ export function ArchiveNav({ current, progress, onLab, onHome, onStart, onPlay }
                 {chapter(level)}. {levels[level].title}
               </button>
             ))}
+            <button aria-current={current === 'spread' ? 'page' : undefined} onClick={() => go('spread')}>
+              V. Set the Spread
+            </button>
             <button onClick={() => open('records')}>Progress records</button>
             <button aria-current={current === 'lab' ? 'page' : undefined} onClick={() => go('lab')}>Research Laboratory</button>
           </nav>
