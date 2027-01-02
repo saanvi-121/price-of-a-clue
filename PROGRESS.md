@@ -1,6 +1,6 @@
 # Progress
 
-T01–T25 and D01–D04 are technically complete. T26 materials are ready. Human observations are pending. T27–T31 are complete locally through Chapter V review and challenge links. The T32 protocol, T33 spread sweep and T34 reviewer materials are complete. Chapter V deployment is pending. The [game](https://price-of-a-clue.vercel.app/) and [Research Laboratory](https://price-of-a-clue.vercel.app/#lab) passed signed-out production checks. Volunteer playtesting, physical-device testing, actual screen-reader testing and demonstration recording remain pending.
+T01–T25 and D01–D04 are technically complete. T26 materials are ready. Human observations are pending. T27–T31 are complete locally through Chapter V review and challenge links. The T32 protocol, T33 spread sweep and T34 reviewer materials are complete. T35 passed clean-checkout verification. Chapter V is ready for deployment and remains local. The [game](https://price-of-a-clue.vercel.app/) and [Research Laboratory](https://price-of-a-clue.vercel.app/#lab) passed signed-out production checks. Volunteer playtesting, physical-device testing, actual screen-reader testing and demonstration recording remain pending.
 
 | Task | Day | Result | Technical | Evidence or blocker | Owner check |
 |---|---|---|---|---|---|
@@ -38,6 +38,7 @@ T01–T25 and D01–D04 are technically complete. T26 materials are ready. Human
 | T32 | 2 Jan | [Cost of assuming 40%](docs/SPREAD-MISSPECIFICATION.md) | Protocol ready | Both exact 40% checks passed | Sweep and chart deferred to T33 |
 | T33 | 2 Jan | [Exact sweep](docs/SPREAD-MISSPECIFICATION.md#t33--reproduce-and-interpret-the-sweep) | Passed | 168 cells · 39 zero adaptive gaps · 504 policy scores cross-checked | Portfolio write-up deferred to T34 |
 | T34 | 2 Jan | [Reviewer guide](README.md#chapter-v-set-the-spread) and [one-minute demo](docs/DEMO.md) | Materials ready | Branch scores, break-even fee and 50% case checked | T35 release verification and human playtesting pending |
+| T35 | 2 Jan | Release candidate `f23a4b0` | Ready for deployment | Clean clone · 877 tests · byte-identical sweep · desktop and mobile challenges passed | Publication and human checks pending |
 
 ## Design review
 
@@ -407,3 +408,40 @@ Updated the [README](README.md#chapter-v-set-the-spread) with both local invitat
 Checked the branch choices and scores against `reference/spread.json` and the exact calculations in `reference/spread_search.py`. The 40% model gives 24.10 gross versus 23.00 immediately, a 1.10 break-even fee and a 0.10 gain after paying 1.00. At 50%, the 40% policy pays 1.00 for 0.625 of value. The CSV confirms a loss of 0.375 per round or 0.0125 per opportunity.
 
 `python3 reference/spread_sweep.py` regenerated the 168-row CSV and SVG byte for byte. `python3 tools/verify.py --web` passed. Checked document paths and local invitation parameters against T31. Chapter V remains local. Release verification is T35. Human playtesting and demo recording remain pending.
+
+
+### T35 · Release candidate verification
+
+**Ready for deployment, 2 January 2027.** Tested commit `f23a4b0210012ac33d1655f99a7bb307f9b8c7d0` on local branch `t35-rc1`, with web tree `add9aabcbcfcdffed661c58eb552b8a7b3255c73`. The previous HEAD was the T24 record, so the candidate captures the reviewed T25–T34 work. This checkpoint is a separate documentation change. Prior publication approval covered earlier releases only. No push or deployment took place. The README retains local Chapter V URLs.
+
+**Clean reproduction.** Cloned the local repository with `git clone --no-hardlinks --single-branch --branch t35-rc1`. Verified HEAD and empty `git status --porcelain` before setup and after checks. To repeat from a checkout containing the candidate, use a fresh directory and select the exact revision before running these commands. Node 26.5.0, npm 11.17.0 and Python 3.14.6 matched the documented environment.
+
+```sh
+git switch --detach f23a4b0210012ac33d1655f99a7bb307f9b8c7d0
+python3 tools/verify.py --web
+npm --prefix web ci --offline --no-audit --no-fund
+npm --prefix web test
+npm --prefix web run lint
+npm --prefix web run build
+python3 reference/spread_sweep.py
+git show HEAD:docs/spread-sweep.csv | cmp - docs/spread-sweep.csv
+git show HEAD:docs/spread-sweep.svg | cmp - docs/spread-sweep.svg
+python3 reference/clue_benchmark.py --rounds 1000000 --seed 241226 | cmp - docs/benchmark.txt
+git status --porcelain
+npm --prefix web run preview -- --host 127.0.0.1 --port 4196 --strictPort
+```
+
+- Python verification passed, including spread fixtures, all 23 v1 worlds, 1,375 lab settings and five matching fixture files. The unchanged lockfile installed 192 cached packages. All 877 tests in 22 files, ESLint and the TypeScript/Vite production build passed. npm warned about the optional fsevents 2.3.3 install script. No approval was added. The offline install did not reassess the moderate advisory reported at T25.
+- The 168-configuration CSV and SVG matched the committed bytes. The million-round benchmark also matched. Checked README and demo numbers against the Python fixtures, exact branch calculations, CSV and benchmark. The 40% case gives 24.10 gross versus 23.00 immediately, a 1.10 threshold and a 0.10 net gain at fee 1.00. At 50%, paying 1.00 for 0.625 of value costs 0.375 per round or 0.0125 per opportunity.
+- Checked relative paths, anchors, image files and URL responses across 52 README references and four demo references. The existing public home, laboratory and v1 Seed 26 links opened their intended screens. All 24 files served by the README preview on 4173 and clean preview on 4196 matched the clean build. Git ignores both the private interview notes and playtest worksheet. Neither file was present in the clean checkout or production output. The public facilitator instructions contain no individual observations.
+
+**Production browser results.** Each challenge started unplayed in a new tab with its own storage origin. Used Vite on 4196 and temporary loopback servers for the same clean `web/dist` on 4197–4201. Both 1440 × 900 desktop and 375 × 812 mobile viewports produced the following results.
+
+| Challenge | Action after one purchase | Net | Expected points forgone |
+|---|---|---:|---:|
+| [Chapter V Seed 1](http://localhost:4173/?v=2&level=spread&seed=1) | Dealer win, A tight optimal (31.31 expected net) | +159 | 0.00 |
+| [Chapter V Seed 0](http://localhost:4173/?v=2&level=spread&seed=0) | Dealer loss, A wide optimal (16.82 expected net) | +39 | 0.00 |
+| Seed 0 replay | Same loss, choose A tight | +59 | 7.24 |
+| [Legacy Seed 26](http://localhost:4173/?v=1&level=second_clue&seed=26) | Choose A and expand the same-fee B comparison | −3 in A, +57 in B | 0.00 |
+
+**Pending human checks.** Volunteer playtesting, testing on a physical mobile device, native sharing, listening comfort, actual screen-reader validation and demo recording remain pending. Browser viewport checks are technical evidence only.
